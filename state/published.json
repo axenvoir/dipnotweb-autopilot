@@ -2,13 +2,13 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-24T16:42:13.181796+00:00",
+  "last_updated": "2026-12-24T16:58:00Z",
   "posts": [
     {
       "post_id": "6646237239726009527",
       "title": "2027 Emekli Maaşı Zammı ve En Düşük Emekli Aylığı Hesabı Netleşiyor",
       "slug": "2027-emekli-maasi-zammi-ve-en-dusuk-emekli-ayligi-hesabi-netlesiyor",
-      "url": "https://dipnotweb.blogspot.com/",
+      "url": "https://dipnotweb.blogspot.com/2026/12/2027-emekli-maas-zamm-ve-en-dusuk.html",
       "labels": [
         "Ekonomi",
         "Gündem"
@@ -26,46 +26,8 @@
       "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@ba384f1/images/2026/12/2027-emekli-maasi-zammi-en-dusuk-emekli-ayligi-hesabi.webp",
       "trend_query": "asgari ücrete göre emekli maaşı",
       "published_at": "2026-12-24T19:42:12+03:00",
-      "is_draft": true,
+      "is_draft": false,
       "quality_score": 100
-    },
-    {
-      "post_id": "legacy-1",
-      "title": "Trendyol Stok ve Sipariş Takip Excel’i | Dashboard, Stok Uyarısı ve Kâr Takibi",
-      "slug": "trendyol-stok-ve-siparis-takip-exceli",
-      "url": "https://dipnotweb.blogspot.com/2026/09/trendyol-stok-ve-siparis-takip-exceli.html",
-      "labels": [
-        "Ekonomi"
-      ],
-      "keywords": [
-        "trendyol",
-        "stok",
-        "siparis",
-        "excel"
-      ],
-      "summary": "Legacy post from previous DipnotWeb catalog.",
-      "published_at": "2026-09-20T00:00:00Z",
-      "is_draft": false,
-      "is_legacy": true
-    },
-    {
-      "post_id": "legacy-2",
-      "title": "Trendyol Satıcıları İçin Net Kâr Hesaplama Excel Şablonu",
-      "slug": "deneme-ilan",
-      "url": "https://dipnotweb.blogspot.com/2026/09/deneme-ilan.html",
-      "labels": [
-        "Ekonomi"
-      ],
-      "keywords": [
-        "trendyol",
-        "kar",
-        "hesaplama",
-        "excel"
-      ],
-      "summary": "Legacy post from previous DipnotWeb catalog.",
-      "published_at": "2026-09-20T00:00:00Z",
-      "is_draft": false,
-      "is_legacy": true
     }
   ]
 }

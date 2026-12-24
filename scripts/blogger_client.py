@@ -189,3 +189,9 @@ class BloggerClient:
         }
         params = {"isDraft": "true"} if is_draft else {"isDraft": "false"}
         return self._request("POST", f"/blogs/{blog_id}/pages", params=params, body=payload)
+
+    def delete_post(self, blog_id: str, post_id: str) -> dict[str, Any]:
+        return self._request("DELETE", f"/blogs/{blog_id}/posts/{post_id}")
+
+    def delete_page(self, blog_id: str, page_id: str) -> dict[str, Any]:
+        return self._request("DELETE", f"/blogs/{blog_id}/pages/{page_id}")
