@@ -1,0 +1,65 @@
+name: DipnotWeb 4x Daily Autonomous Publisher
+
+on:
+  schedule:
+    # 09:00, 13:00, 17:00, 21:00 Europe/Istanbul (UTC+3)
+    - cron: "0 6,10,14,18 * * *"
+  workflow_dispatch:
+    inputs:
+      is_draft:
+        description: "Publish as Draft instead of Live"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_MEDIA_TOKEN: ${{ secrets.GH_MEDIA_TOKEN }}
+
+    steps:
+      - name: Checkout autopilot repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for WebP image optimization
+        run: python3 -m pip install --quiet Pillow
+
+      - name: Verify required secrets for autonomous cron
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is not configured yet. Add free key from https://aistudio.google.com/apikey to GitHub Secrets to activate 7/24 autonomous cron."
+            exit 0
+          fi
+
+      - name: Run autonomous trend research, writing, image CDN, and Blogger publish
+        if: ${{ env.GEMINI_API_KEY != '' }}
+        run: |
+          DRAFT_FLAG=""
+          if [ "${{ inputs.is_draft }}" = "true" ]; then
+            DRAFT_FLAG="--draft"
+          fi
+          python3 scripts/auto_generate_and_publish.py $DRAFT_FLAG
+
+      - name: Commit and push updated published state
+        if: ${{ env.GEMINI_API_KEY != '' }}
+        run: |
+          git config user.name "DipnotWeb Autopilot"
+          git config user.email "autopilot@dipnotweb.local"
+          git add state/published.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-published trending article on schedule"
+            git push origin main
+          fi
