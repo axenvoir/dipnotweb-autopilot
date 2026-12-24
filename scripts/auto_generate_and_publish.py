@@ -139,13 +139,20 @@ Geçerli ana kategoriler: {valid_cats}.
         },
     }
 
-    resp = _gemini_post("gemini-2.5-flash", api_key, payload, timeout=120)
-    parts = resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-    full_text = "\n".join(p.get("text", "") for p in parts if "text" in p)
-    article = _extract_json_object(full_text)
-    article["trend_query"] = candidate.get("query", "")
-    article["source_snippets"] = [n.get("title", "") for n in candidate.get("news_items", []) if n.get("title")]
-    return article
+    last_err: Exception | None = None
+    for model in ("gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.0-flash-exp"):
+        try:
+            resp = _gemini_post(model, api_key, payload, timeout=120)
+            parts = resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            full_text = "\n".join(p.get("text", "") for p in parts if "text" in p)
+            article = _extract_json_object(full_text)
+            article["trend_query"] = candidate.get("query", "")
+            article["source_snippets"] = [n.get("title", "") for n in candidate.get("news_items", []) if n.get("title")]
+            return article
+        except Exception as exc:
+            last_err = exc
+            continue
+    raise RuntimeError(f"All Gemini models failed to generate article: {last_err}")
 
 
 def _generate_fallback_editorial_image(out_png: Path, category: str) -> None:
@@ -171,11 +178,44 @@ def _generate_fallback_editorial_image(out_png: Path, category: str) -> None:
 
 
 def generate_cover_image(prompt: str, category: str, api_key: str, out_path: Path) -> Path:
-    """Generate a 16:9 original image via Gemini Image Generation, falling back cleanly if needed."""
-    for model in ("gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"):
+    """Generate a 16:9 original image representing the article topic via Imagen 3 or Gemini."""
+    clean_prompt = (
+        f"Editorial magazine photograph, cinematic lighting, realistic detail, 8k resolution, crisp focus: {prompt}. "
+        "Strictly no text, no letters, no numbers, no words, no watermark, no logos."
+    )
+    # 1. Try Imagen 3.0 via Generative Language API :predict
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
+        payload = {
+            "instances": [{"prompt": clean_prompt}],
+            "parameters": {
+                "sampleCount": 1,
+                "aspectRatio": "16:9",
+                "outputMimeType": "image/jpeg",
+            },
+        }
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=data,
+            method="POST",
+            headers={"Content-Type": "application/json; charset=utf-8"},
+        )
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            resp_data = json.loads(resp.read().decode("utf-8"))
+            predictions = resp_data.get("predictions", [])
+            if predictions and predictions[0].get("bytesBase64Encoded"):
+                raw_bytes = base64.b64decode(predictions[0]["bytesBase64Encoded"])
+                out_path.write_bytes(raw_bytes)
+                return out_path
+    except Exception:
+        pass
+
+    # 2. Try Gemini generateContent image modalities if supported
+    for model in ("gemini-2.0-flash-exp", "gemini-2.0-flash"):
         try:
             payload = {
-                "contents": [{"parts": [{"text": f"Create a 16:9 widescreen editorial cover photo: {prompt}. No text, no letters, no numbers, no watermark."}]}],
+                "contents": [{"parts": [{"text": clean_prompt}]}],
                 "generationConfig": {"responseModalities": ["IMAGE"]},
             }
             resp = _gemini_post(model, api_key, payload, timeout=90)
@@ -188,6 +228,7 @@ def generate_cover_image(prompt: str, category: str, api_key: str, out_path: Pat
         except Exception:
             continue
 
+    # 3. Fallback to category-branded geometric cover
     _generate_fallback_editorial_image(out_path, category)
     return out_path
 
