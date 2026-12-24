@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.tmp
+state/dry_run_preview.webp
+.env
