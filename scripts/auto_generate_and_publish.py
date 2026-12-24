@@ -40,8 +40,13 @@ def _gemini_post(model: str, api_key: str, payload: dict[str, Any], timeout: int
         method="POST",
         headers={"Content-Type": "application/json; charset=utf-8"},
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        print(f"DEBUG: Gemini API call failed for {model}: HTTP {exc.code} -> {err_body}")
+        raise RuntimeError(f"Gemini API {model} HTTP {exc.code}: {err_body}") from exc
 
 
 def _extract_json_object(text: str) -> dict[str, Any]:
