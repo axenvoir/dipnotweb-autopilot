@@ -7,7 +7,6 @@
   <meta content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' name='robots'/>
   <meta content='#0b1120' name='theme-color'/>
 
-  <!-- Preconnect & Editorial Typography (Plus Jakarta Sans + Inter, full Turkish support) -->
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap' rel='stylesheet'/>
@@ -24,12 +23,12 @@
       <meta expr:content='data:blog.metaDescription' property='og:description'/>
       <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
     <b:else/>
-      <meta expr:content='data:blog.pageName + &quot; — DipnotWeb güncel analiz ve detaylar.&quot;' name='description'/>
-      <meta expr:content='data:blog.pageName + &quot; — DipnotWeb güncel analiz ve detaylar.&quot;' property='og:description'/>
+      <meta expr:content='data:blog.pageName' name='description'/>
+      <meta expr:content='data:blog.pageName' property='og:description'/>
     </b:if>
   <b:elseif cond='data:view.isLabelSearch'/>
-    <title><data:view.search.label/> Haberleri ve Son Gelişmeler | DipnotWeb</title>
-    <meta expr:content='data:view.search.label + &quot; kategorisindeki en güncel haberler, analizler ve rehberler DipnotWeb üzerinde.&quot;' name='description'/>
+    <title><data:view.search.label/> Haberleri ve Gelişmeleri | DipnotWeb</title>
+    <meta content='DipnotWeb güncel kategori haberleri, analizler ve rehberler.' name='description'/>
   <b:else/>
     <title><data:blog.pageTitle/></title>
     <meta content='DipnotWeb: Türkiye ve dünyadan güncel gündem, ekonomi, teknoloji ve trend analizleri.' name='description'/>
@@ -56,7 +55,6 @@
     <meta content='DipnotWeb — Güncel Gündem, Ekonomi ve Teknoloji' property='og:title'/>
   </b:if>
 
-  <!-- WebSite & NewsMediaOrganization Structured Data -->
   <script type='application/ld+json'>
   {
     "@context": "https://schema.org",
@@ -82,7 +80,7 @@
   }
   </script>
 
-  <!-- Google Analytics 4 (Tekil ve Temiz GA4 Kurulumu: G-3ZGMGM6DV6) -->
+  <!-- Google Analytics 4 (Korunan Mülk: G-3ZGMGM6DV6) -->
   <script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-3ZGMGM6DV6'/>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -129,6 +127,9 @@
       --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.4);
       --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
+
+    /* Eski temadan taşınabilecek yetim gadget koruması */
+    #HTML6, #Label1 { display: none !important; }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -322,9 +323,7 @@
     }
 
     /* Category Nav Bar */
-    .dw-nav-wrap {
-      border-top: 1px solid var(--border);
-    }
+    .dw-nav-wrap { border-top: 1px solid var(--border); }
     .dw-nav {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -357,9 +356,7 @@
       padding: 0 20px;
       text-align: center;
     }
-    .dw-ad-slot {
-      overflow: hidden;
-    }
+    .dw-ad-slot { overflow: hidden; }
 
     /* Main Content + Sidebar Grid */
     .dw-container {
@@ -391,115 +388,14 @@
       height: 2px;
       background: var(--accent-grad);
     }
-    .dw-section-head h1, .dw-section-head h2 {
+    .dw-section-head h1 {
       margin: 0;
       font-size: 20px;
       font-weight: 800;
       color: var(--text);
     }
 
-    /* Flagship Hero Card (Homepage Latest #1 Post) */
-    .dw-hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 28px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .dw-hero-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
-    .dw-hero-media {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0f172a;
-      overflow: hidden;
-    }
-    .dw-hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-    .dw-hero-card:hover .dw-hero-media img {
-      transform: scale(1.03);
-    }
-    .dw-hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.04) 40%, rgba(15, 23, 42, 0.72) 100%);
-      pointer-events: none;
-    }
-    .dw-hero-badges {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      display: flex;
-      gap: 8px;
-      z-index: 2;
-    }
-    .dw-badge-featured {
-      background: var(--accent-grad);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
-    }
-    .dw-hero-body {
-      padding: 24px 26px 26px;
-    }
-    .dw-hero-title {
-      font-size: clamp(22px, 2.6vw, 30px);
-      font-weight: 800;
-      line-height: 1.26;
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-    .dw-hero-title a { color: inherit; }
-    .dw-hero-title a:hover { color: var(--accent); }
-    .dw-hero-snippet {
-      font-size: 15.5px;
-      color: var(--text-secondary);
-      margin: 0 0 18px;
-      line-height: 1.65;
-    }
-    .dw-hero-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .dw-read-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent);
-      color: #ffffff !important;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .dw-read-cta:hover {
-      background: var(--accent-hover);
-    }
-
-    /* Editorial 2-Column Card Grid */
+    /* Editorial 2-Column Card Grid + Pure-CSS Flagship Hero Card on Homepage #1 Post */
     .dw-post-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -538,16 +434,17 @@
     .dw-card:hover .dw-card-thumb img { transform: scale(1.04); }
     .dw-card-cat {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.82);
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.84);
       backdrop-filter: blur(6px);
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
     .dw-card-body {
       padding: 16px 18px 18px;
@@ -571,7 +468,7 @@
       flex: 1;
     }
     .dw-card-meta {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-muted);
       display: flex;
@@ -579,6 +476,43 @@
       align-items: center;
       border-top: 1px solid var(--border);
       padding-top: 10px;
+    }
+    .dw-card-cta {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Homepage #1 Post -> Full-Width Magazine Hero Spotlight */
+    .dw-home-grid .dw-card:first-child {
+      grid-column: 1 / -1;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .dw-home-grid .dw-card:first-child .dw-card-cat {
+      background: var(--accent-grad);
+      padding: 5px 12px;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+    .dw-home-grid .dw-card:first-child .dw-card-body {
+      padding: 24px 26px 26px;
+    }
+    .dw-home-grid .dw-card:first-child .dw-card-title {
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.26;
+      margin-bottom: 12px;
+    }
+    .dw-home-grid .dw-card:first-child .dw-card-snippet {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .dw-home-grid .dw-card:first-child .dw-card-cta {
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
     }
 
     /* Single Post / Page View */
@@ -678,7 +612,11 @@
     .dw-share-wa { background: #16a34a; }
     .dw-share-x { background: #0f172a; }
     .dw-share-tg { background: #0284c7; }
-    .dw-share-copy { background: var(--surface-alt); color: var(--text) !important; border: 1px solid var(--border); }
+    .dw-share-copy {
+      background: var(--surface-alt);
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+    }
 
     /* Author E-E-A-T Box */
     .dw-author-box {
@@ -705,17 +643,8 @@
       font-weight: 800;
       font-size: 20px;
     }
-    .dw-author-box h4 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .dw-author-box p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
+    .dw-author-box h4 { margin: 0 0 4px; font-size: 15px; color: var(--text); }
+    .dw-author-box p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
 
     /* Dark Mode Overrides for Inline Article Blocks */
     [data-theme="dark"] .dw-article { color: #cbd5e1 !important; }
@@ -734,7 +663,7 @@
       border-color: #334155 !important;
     }
 
-    /* Sidebar */
+    /* Sidebar & Styled PopularPosts1 (Pure-CSS Numbered Trending Cards) */
     .dw-sidebar {
       display: flex;
       flex-direction: column;
@@ -742,14 +671,14 @@
       position: sticky;
       top: 118px;
     }
-    .dw-widget {
+    .dw-widget, #PopularPosts1 {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow-sm);
     }
-    .dw-widget-title {
+    .dw-widget-title, #PopularPosts1 > h3.title {
       font-family: var(--font-display);
       font-size: 16px;
       font-weight: 800;
@@ -759,7 +688,7 @@
       position: relative;
       color: var(--text);
     }
-    .dw-widget-title::after {
+    .dw-widget-title::after, #PopularPosts1 > h3.title::after {
       content: "";
       position: absolute;
       left: 0;
@@ -768,28 +697,27 @@
       height: 2px;
       background: var(--accent-grad);
     }
-
-    /* Custom Numbered Trending List (PopularPosts) */
-    .dw-trend-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    #PopularPosts1 [role="feed"] {
+      counter-reset: dwtrend;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-    .dw-trend-item {
+    #PopularPosts1 article.post {
       display: flex;
       align-items: flex-start;
       gap: 12px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
+      margin: 0;
     }
-    .dw-trend-item:last-child {
+    #PopularPosts1 article.post:last-child {
       padding-bottom: 0;
       border-bottom: none;
     }
-    .dw-trend-num {
+    #PopularPosts1 article.post::before {
+      counter-increment: dwtrend;
+      content: counter(dwtrend);
       flex-shrink: 0;
       width: 28px;
       height: 28px;
@@ -803,14 +731,17 @@
       align-items: center;
       justify-content: center;
     }
-    .dw-trend-link {
+    #PopularPosts1 .post-title {
+      margin: 0;
       font-size: 14px;
       font-weight: 700;
       line-height: 1.42;
-      color: var(--text);
-      display: block;
     }
-    .dw-trend-link:hover { color: var(--accent); }
+    #PopularPosts1 .post-title a { color: var(--text); }
+    #PopularPosts1 .post-title a:hover { color: var(--accent); }
+    #PopularPosts1 .post-snippet,
+    #PopularPosts1 .item-thumbnail,
+    #PopularPosts1 .snippet-fade { display: none !important; }
 
     /* Category Pills */
     .dw-cat-list {
@@ -875,16 +806,8 @@
       grid-template-columns: 1.6fr 1fr 1fr;
       gap: 32px;
     }
-    .dw-footer h4 {
-      color: #ffffff;
-      font-size: 15px;
-      margin: 0 0 14px;
-    }
-    .dw-footer ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+    .dw-footer h4 { color: #ffffff; font-size: 15px; margin: 0 0 14px; }
+    .dw-footer ul { list-style: none; margin: 0; padding: 0; }
     .dw-footer li { margin-bottom: 8px; font-size: 14px; }
     .dw-footer a { color: #94a3b8; }
     .dw-footer a:hover { color: #ffffff; }
@@ -910,7 +833,7 @@
       .dw-topbar-links { display: none; }
       .dw-post-grid { grid-template-columns: 1fr; }
       .dw-single { padding: 20px 18px; }
-      .dw-hero-body { padding: 18px; }
+      .dw-home-grid .dw-card:first-child .dw-card-body { padding: 18px; }
       .dw-search-form input { width: 115px; }
       .dw-brand-sub { display: none; }
     }
@@ -921,7 +844,6 @@
     <div aria-hidden='true' class='dw-read-bar' id='dwReadBar'/>
   </b:if>
 
-  <!-- Üst Bilgi Şeridi -->
   <div class='dw-topbar'>
     <div class='dw-topbar-inner'>
       <div class='dw-topbar-left'>
@@ -936,7 +858,6 @@
     </div>
   </div>
 
-  <!-- Ana Üst Menü -->
   <header class='dw-header'>
     <div class='dw-header-top'>
       <a class='dw-brand' expr:href='data:blog.homepageUrl'>
@@ -949,13 +870,9 @@
       <div class='dw-header-actions'>
         <form action='/search' class='dw-search-form' method='get' role='search'>
           <input aria-label='Haberlerde ara' name='q' placeholder='Gündemde ara...' type='search'/>
-          <button aria-label='Ara' type='submit'>
-            <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' width='16'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
-          </button>
+          <button aria-label='Ara' type='submit'>&#128269;</button>
         </form>
-        <button aria-label='Karanlık veya aydınlık mod değiştir' class='dw-theme-btn' id='dwThemeToggle' title='Tema Değiştir' type='button'>
-          <svg fill='none' height='18' id='dwThemeIcon' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' width='18'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>
-        </button>
+        <button aria-label='Tema değiştir' class='dw-theme-btn' id='dwThemeToggle' title='Karanlık / Aydınlık Mod' type='button'>&#9790;</button>
       </div>
     </div>
     <nav aria-label='Ana Kategoriler' class='dw-nav-wrap'>
@@ -973,17 +890,15 @@
     </nav>
   </header>
 
-  <!-- Üst Reklam Yuvası -->
   <div class='dw-ad-wrap'>
     <div class='dw-ad-slot'>
-      <b:section id='dw-top-banner-ad' maxwidgets='1' name='Üst Banner Reklam Alanı' showaddelement='yes'/>
+      <b:section id='ad-header' maxwidgets='1' name='Üst Reklam Alanı' showaddelement='yes'/>
     </div>
   </div>
 
-  <!-- Ana İçerik ve Kenar Çubuğu -->
   <div class='dw-container'>
     <main class='dw-main'>
-      <b:section id='dw-main-stream' maxwidgets='1' name='Ana Yayın Akışı' showaddelement='no'>
+      <b:section id='main' maxwidgets='1' name='Ana İçerik' showaddelement='no'>
         <b:widget id='Blog1' locked='true' title='Blog Kayıtları' type='Blog' version='2'>
           <b:includable id='main'>
             <b:if cond='data:view.isMultipleItems'>
@@ -999,65 +914,30 @@
                 </h1>
               </div>
 
-              <!-- Ana Sayfada 1. Yazı Manşet (Hero Spotlight), Diğerleri 2 Sütunlu Izgara -->
-              <b:loop index='idx' values='data:posts' var='post'>
-                <b:if cond='data:idx == 0 and data:view.isHomepage'>
-                  <article class='dw-hero-card'>
-                    <a class='dw-hero-media' expr:href='data:post.url'>
+              <div expr:class='data:view.isHomepage ? &quot;dw-post-grid dw-home-grid&quot; : &quot;dw-post-grid&quot;'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='dw-card'>
+                    <a class='dw-card-thumb' expr:href='data:post.url'>
                       <b:if cond='data:post.featuredImage'>
-                        <img expr:alt='data:post.title' expr:src='data:post.featuredImage' fetchpriority='high' height='675' width='1200'/>
+                        <img expr:alt='data:post.title' expr:src='data:post.featuredImage' height='675' width='1200'/>
                       </b:if>
-                      <span class='dw-hero-scrim'/>
-                      <div class='dw-hero-badges'>
-                        <b:if cond='data:post.labels.first'>
-                          <span class='dw-badge-featured'><data:post.labels.first.name/></span>
-                        <b:else/>
-                          <span class='dw-badge-featured'>MANŞET</span>
-                        </b:if>
-                      </div>
+                      <b:if cond='data:post.labels.first'>
+                        <span class='dw-card-cat'><data:post.labels.first.name/></span>
+                      </b:if>
                     </a>
-                    <div class='dw-hero-body'>
-                      <h2 class='dw-hero-title'>
+                    <div class='dw-card-body'>
+                      <h2 class='dw-card-title'>
                         <a expr:href='data:post.url'><data:post.title/></a>
                       </h2>
-                      <p class='dw-hero-snippet'>
-                        <b:eval expr='snippet(data:post.body, {length: 210, links: false, linebreaks: false})'/>
+                      <p class='dw-card-snippet'>
+                        <b:eval expr='snippet(data:post.body, {length: 175, links: false, linebreaks: false})'/>
                       </p>
-                      <div class='dw-hero-footer'>
-                        <span>DipnotWeb Editör Ekibi &#183; <data:post.date/></span>
-                        <a class='dw-read-cta' expr:href='data:post.url'>Haberi Oku &#8594;</a>
+                      <div class='dw-card-meta'>
+                        <span><data:post.date/></span>
+                        <a class='dw-card-cta' expr:href='data:post.url'>Haberi Oku &#8594;</a>
                       </div>
                     </div>
                   </article>
-                </b:if>
-              </b:loop>
-
-              <div class='dw-post-grid'>
-                <b:loop index='idx' values='data:posts' var='post'>
-                  <b:if cond='data:idx gt 0 or !data:view.isHomepage'>
-                    <article class='dw-card'>
-                      <a class='dw-card-thumb' expr:href='data:post.url'>
-                        <b:if cond='data:post.featuredImage'>
-                          <img expr:alt='data:post.title' expr:src='data:post.featuredImage' height='360' loading='lazy' width='640'/>
-                        </b:if>
-                        <b:if cond='data:post.labels.first'>
-                          <span class='dw-card-cat'><data:post.labels.first.name/></span>
-                        </b:if>
-                      </a>
-                      <div class='dw-card-body'>
-                        <h2 class='dw-card-title'>
-                          <a expr:href='data:post.url'><data:post.title/></a>
-                        </h2>
-                        <p class='dw-card-snippet'>
-                          <b:eval expr='snippet(data:post.body, {length: 130, links: false, linebreaks: false})'/>
-                        </p>
-                        <div class='dw-card-meta'>
-                          <span><data:post.date/></span>
-                          <a expr:href='data:post.url'>Oku &#8594;</a>
-                        </div>
-                      </div>
-                    </article>
-                  </b:if>
                 </b:loop>
               </div>
 
@@ -1129,32 +1009,16 @@
         </b:widget>
       </b:section>
 
-      <!-- Yazı Altı Reklam Yuvası -->
       <div class='dw-ad-slot' style='margin-top:22px;'>
-        <b:section id='dw-article-bottom-ad' maxwidgets='1' name='Yazı Altı Reklam Alanı' showaddelement='yes'/>
+        <b:section id='ad-below-post' maxwidgets='1' name='Yazı Altı Reklam Alanı' showaddelement='yes'/>
       </div>
     </main>
 
-    <!-- Kenar Çubuğu -->
     <aside class='dw-sidebar'>
-      <b:section id='dw-sidebar-top-ad' maxwidgets='2' name='Kenar Çubuğu Reklamları' showaddelement='yes'/>
+      <b:section id='ad-sidebar' maxwidgets='2' name='Kenar Çubuğu Reklamları' showaddelement='yes'/>
 
-      <b:section id='dw-sidebar-trending' maxwidgets='2' name='Trend ve Çok Okunanlar' showaddelement='yes'>
-        <b:widget id='PopularPosts1' locked='false' title='Çok Okunanlar' type='PopularPosts' version='2'>
-          <b:includable id='main'>
-            <div class='dw-widget'>
-              <h3 class='dw-widget-title'><data:title/></h3>
-              <ol class='dw-trend-list'>
-                <b:loop index='i' values='data:posts' var='post'>
-                  <li class='dw-trend-item'>
-                    <span class='dw-trend-num'><b:eval expr='data:i + 1'/></span>
-                    <a class='dw-trend-link' expr:href='data:post.url'><data:post.title/></a>
-                  </li>
-                </b:loop>
-              </ol>
-            </div>
-          </b:includable>
-        </b:widget>
+      <b:section id='sidebar-widgets' name='Kenar Çubuğu Araçları' showaddelement='yes'>
+        <b:widget id='PopularPosts1' locked='false' title='Çok Okunanlar' type='PopularPosts' version='2'/>
       </b:section>
 
       <div class='dw-widget'>
@@ -1173,7 +1037,6 @@
     </aside>
   </div>
 
-  <!-- Alt Bilgi (Footer) -->
   <footer class='dw-footer'>
     <div class='dw-footer-inner'>
       <div>
@@ -1212,7 +1075,6 @@
   <script>
     //<![CDATA[
     (function(){
-      // Live Turkish Date in Top Bar
       var dateEl = document.getElementById('dwTodayDate');
       if (dateEl && window.Intl) {
         try {
@@ -1222,21 +1084,25 @@
         } catch(e) {}
       }
 
-      // Dark / Light Mode Toggle
       var root = document.documentElement;
+      var themeBtn = document.getElementById('dwThemeToggle');
+      function syncThemeIcon() {
+        if (!themeBtn) return;
+        themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600' : '\u263E';
+      }
       if (localStorage.getItem('dw-theme') === 'dark') {
         root.setAttribute('data-theme', 'dark');
       }
-      var themeBtn = document.getElementById('dwThemeToggle');
+      syncThemeIcon();
       if (themeBtn) {
         themeBtn.addEventListener('click', function(){
           var isDark = root.getAttribute('data-theme') === 'dark';
           root.setAttribute('data-theme', isDark ? 'light' : 'dark');
           localStorage.setItem('dw-theme', isDark ? 'light' : 'dark');
+          syncThemeIcon();
         });
       }
 
-      // Reading Time and Progress Bar on Single Articles
       var bodyEl = document.getElementById('dwArticleBody');
       var rtEl = document.getElementById('dwReadTime');
       if (bodyEl && rtEl) {
@@ -1253,7 +1119,6 @@
         }, {passive: true});
       }
 
-      // Copy Link Button
       var copyBtn = document.getElementById('dwCopyLink');
       if (copyBtn && navigator.clipboard) {
         copyBtn.addEventListener('click', function(){
