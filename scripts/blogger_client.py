@@ -102,20 +102,26 @@ class BloggerClient:
             headers["Content-Type"] = "application/json; charset=utf-8"
 
         req = urllib.request.Request(url, data=data_bytes, method=method, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                raw = resp.read().decode("utf-8")
-                return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as exc:
-            if exc.code == 401 and retry_on_401 and self.refresh_token:
-                self.refresh_access_token()
-                return self._request(method, path, params=params, body=body, retry_on_401=False)
-            err_body = exc.read().decode("utf-8", errors="replace")
-            raise BloggerAPIError(
-                f"Blogger API {method} {path} failed (HTTP {exc.code}): {err_body[:400]}"
-            ) from exc
-        except Exception as exc:
-            raise BloggerAPIError(f"Blogger API request error: {exc}") from exc
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    raw = resp.read().decode("utf-8")
+                    return json.loads(raw) if raw else {}
+            except urllib.error.HTTPError as exc:
+                if exc.code == 401 and retry_on_401 and self.refresh_token:
+                    self.refresh_access_token()
+                    return self._request(method, path, params=params, body=body, retry_on_401=False)
+                if exc.code in (429, 503) and attempt < 3:
+                    import time
+                    time.sleep(15 * (attempt + 1))
+                    continue
+                err_body = exc.read().decode("utf-8", errors="replace")
+                raise BloggerAPIError(
+                    f"Blogger API {method} {path} failed (HTTP {exc.code}): {err_body[:400]}"
+                ) from exc
+            except Exception as exc:
+                raise BloggerAPIError(f"Blogger API request error: {exc}") from exc
+        raise BloggerAPIError(f"Blogger API {method} {path} failed after retries.")
 
     def get_blog(self, blog_id: str) -> dict[str, Any]:
         return self._request("GET", f"/blogs/{blog_id}")
