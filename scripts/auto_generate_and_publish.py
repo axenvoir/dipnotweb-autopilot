@@ -145,7 +145,7 @@ Geçerli ana kategoriler: {valid_cats}.
     }
 
     last_err: Exception | None = None
-    for model in ("gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.0-flash-exp"):
+    for model in ("gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"):
         try:
             resp = _gemini_post(model, api_key, payload, timeout=120)
             parts = resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
