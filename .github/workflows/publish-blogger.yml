@@ -1,0 +1,56 @@
+name: Publish Queued Article to DipnotWeb Blogger
+
+on:
+  workflow_dispatch:
+    inputs:
+      article_path:
+        description: "Path to structured article JSON inside repository"
+        required: true
+        default: "state/pending_article.json"
+        type: string
+      is_draft:
+        description: "Publish as draft instead of live"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and Publish to Blogger API v3
+        run: |
+          DRAFT_FLAG=""
+          if [ "${{ inputs.is_draft }}" = "true" ]; then
+            DRAFT_FLAG="--draft"
+          fi
+          python3 scripts/publish_post.py \
+            --article "${{ inputs.article_path }}" \
+            $DRAFT_FLAG \
+            --no-git-sync
+
+      - name: Sync state/published.json to main
+        run: |
+          git config user.name "DipnotWeb Autopilot"
+          git config user.email "autopilot@dipnotweb.local"
+          git add state/published.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record published post from ${{ inputs.article_path }}"
+            git push origin main
+          fi

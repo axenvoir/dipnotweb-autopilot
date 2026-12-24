@@ -1,0 +1,60 @@
+name: Verify OAuth, Setup Legal Pages & Publish First Draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_legal_pages:
+        description: "Create missing AdSense/KVKK legal pages"
+        required: false
+        default: "true"
+        type: boolean
+      publish_first_draft:
+        description: "Publish state/first_draft_article.json as Draft"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  setup-and-verify:
+    runs-on: ubuntu-latest
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Blogger API v3 OAuth connection
+        run: python3 scripts/oauth_helper.py --verify
+
+      - name: Create missing AdSense & KVKK legal pages
+        if: ${{ inputs.create_legal_pages == true || inputs.create_legal_pages == 'true' }}
+        run: python3 scripts/legal_pages.py
+
+      - name: Publish first verified article as Draft
+        if: ${{ inputs.publish_first_draft == true || inputs.publish_first_draft == 'true' }}
+        run: |
+          python3 scripts/publish_post.py \
+            --article state/first_draft_article.json \
+            --draft \
+            --no-git-sync
+
+      - name: Commit updated published state
+        run: |
+          git config user.name "DipnotWeb Autopilot"
+          git config user.email "autopilot@dipnotweb.local"
+          git add state/published.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync published state after initial setup and draft"
+            git push origin main
+          fi
