@@ -1,0 +1,129 @@
+{
+  "blog_id": "7174697905746528602",
+  "blog_url": "https://dipnotweb.blogspot.com",
+  "site_name": "DipnotWeb",
+  "tagline": "Türkiye ve Dünyadan Güncel Gündem, Ekonomi, Teknoloji ve Trend Analizleri",
+  "author_name": "DipnotWeb Editör Ekibi",
+  "contact_email": "iletisim@dipnotweb.blogspot.com",
+  "ga4_id": "G-3ZGMGM6DV6",
+  "language": "tr",
+  "timezone": "Europe/Istanbul",
+  "schedule_cron": "0 9,13,17,21 * * *",
+  "repos": {
+    "code_repo": "axenvoir/dipnotweb-autopilot",
+    "code_local_path": "/home/antigravity/axenvoir/dipnotweb-autopilot",
+    "media_repo": "axenvoir/dipnotweb-media",
+    "media_local_path": "/home/antigravity/axenvoir/dipnotweb-media",
+    "cdn_base_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@main"
+  },
+  "categories": [
+    "Gündem",
+    "Ekonomi",
+    "Teknoloji",
+    "Otomobil",
+    "Eğitim",
+    "Yaşam",
+    "Spor",
+    "Kültür-Sanat"
+  ],
+  "category_keywords": {
+    "Ekonomi": [
+      "dolar", "euro", "altın", "borsa", "bist", "faiz", "merkez bankası", "tcmb",
+      "enflasyon", "tüik", "asgari ücret", "emekli", "maaş", "zam", "vergi", "kredi",
+      "konut", "kira", "yatırım", "kripto", "bitcoin", "ekonomi", "hazine", "bddk",
+      "tarife", "fiyat", "motorin", "benzin", "akaryakıt", "memur", "kıdem tazminatı"
+    ],
+    "Teknoloji": [
+      "yapay zeka", "openai", "chatgpt", "gemini", "google", "apple", "iphone",
+      "samsung", "android", "ios", "whatsapp", "instagram", "tiktok", "youtube",
+      "yazılım", "siber", "teknoloji", "oyun", "playstation", "steam", "uygulama",
+      "güncelleme", "internet", "5g", "uydu", "uzay", "nasa", "tesla", "çipler", "nvidia"
+    ],
+    "Otomobil": [
+      "otomobil", "araç", "togg", "elektrikli araç", "ötv", "mtv", "ehliyet",
+      "trafik", "muayene", "tüvtürk", "sıfır araç", "ikinci el", "suv", "hibrit",
+      "ford", "renault", "fiat", "volkswagen", "toyota", "bmw", "mercedes", "chery", "byd"
+    ],
+    "Eğitim": [
+      "meb", "ösym", "yks", "lgs", "kpss", "ales", "dgs", "üniversite", "okul",
+      "tatil", "kar tatili", "sınav", "burs", "kyk", "öğretmen", "atama", "öğrenci",
+      "karne", "tercih", "sonuçları"
+    ],
+    "Spor": [
+      "süper lig", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "milli takım",
+      "şampiyonlar ligi", "avrupa ligi", "transfer", "maç", "teknik direktör", "tff",
+      "basketbol", "euroleague", "voleybol", "formula 1", "tenis", "olimpiyat", "nba"
+    ],
+    "Kültür-Sanat": [
+      "dizi", "film", "sinema", "netflix", "disney", "konser", "festival", "kitap",
+      "müze", "tiyatro", "oscar", "altın portakal", "oyuncu", "şarkı", "albüm"
+    ],
+    "Yaşam": [
+      "hava durumu", "meteoroloji", "deprem", "sağlık", "beslenme", "seyahat",
+      "vize", "pasaport", "tatil", "resmi tatil", "ramazan", "bayram", "saat",
+      "e-devlet", "sgk", "toki", "sosyal yardım", "doğalgaz", "elektrik"
+    ]
+  },
+  "high_rpm_categories": {
+    "Ekonomi": 30,
+    "Teknoloji": 28,
+    "Otomobil": 25,
+    "Eğitim": 18,
+    "Yaşam": 14,
+    "Gündem": 12,
+    "Kültür-Sanat": 10,
+    "Spor": 8
+  },
+  "adsense_blocked_keywords": [
+    "bahis", "iddaa tahmin", "casino", "kumar", "slot oyna", "deneme bonusu",
+    "kaçak bahis", "yasal olmayan bahis", "escort", "porno", "erotik", "+18",
+    "onlyfans sızıntı", "çıplak fotoğraf", "şifresiz canlı izle", "kaçak yayın",
+    "selçuksports", "taraftarium", "justin tv", "bedava maç izle", "iptv satış",
+    "crack indir", "serial key", "warez", "uyuşturucu", "esrar", "kokain",
+    "intihar yöntemi", "kendine zarar", "vahşet görüntü", "kanlı görüntü",
+    "ceset fotoğraf", "cansız beden", "işkence", "silah satışı", "ruhsatsız silah",
+    "kanser kesin çözüm", "mucize zayıflama ilacı", "garantili zenginlik",
+    "ponzi", "saadet zinciri", "kumarhane"
+  ],
+  "trend_feeds": [
+    {
+      "name": "Google Trends TR",
+      "type": "google_trends",
+      "url": "https://trends.google.com/trending/rss?geo=TR",
+      "weight": 1.3
+    },
+    {
+      "name": "Google News TR Gündem",
+      "type": "google_news",
+      "url": "https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr",
+      "weight": 1.0
+    },
+    {
+      "name": "Google News TR Ekonomi",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=tr&gl=TR&ceid=TR:tr",
+      "weight": 1.2
+    },
+    {
+      "name": "Google News TR Teknoloji",
+      "type": "google_news",
+      "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=tr&gl=TR&ceid=TR:tr",
+      "weight": 1.2
+    }
+  ],
+  "quality_rules": {
+    "min_words": 750,
+    "target_min_words": 900,
+    "target_max_words": 1400,
+    "max_words": 2400,
+    "min_title_len": 35,
+    "max_title_len": 75,
+    "min_h2_count": 3,
+    "min_faq_count": 3,
+    "max_ngram_overlap": 0.15,
+    "dedup_similarity_threshold": 0.52,
+    "min_image_width": 1200,
+    "min_image_height": 675,
+    "max_image_kb": 140
+  }
+}

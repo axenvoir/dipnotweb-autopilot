@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
+  <meta content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' name='robots'/>
+  <meta content='#0f172a' name='theme-color'/>
+
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title/> — Güncel Gündem, Ekonomi ve Teknoloji Haberleri</title>
+  <b:elseif cond='data:view.isSingleItem'/>
+    <title><data:blog.pageName/> | <data:blog.title/></title>
+  <b:elseif cond='data:view.isLabelSearch'/>
+    <title><data:view.search.label/> Haberleri ve Gelişmeleri | <data:blog.title/></title>
+  <b:else/>
+    <title><data:blog.pageTitle/></title>
+  </b:if>
+
+  <b:if cond='data:blog.metaDescription'>
+    <meta expr:content='data:blog.metaDescription' name='description'/>
+    <meta expr:content='data:blog.metaDescription' property='og:description'/>
+    <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+  <b:else/>
+    <meta content='DipnotWeb: Türkiye ve dünyadan güncel gündem, ekonomi, teknoloji, otomobil, eğitim ve yaşam analizleri.' name='description'/>
+    <meta content='DipnotWeb: Türkiye ve dünyadan güncel gündem, ekonomi, teknoloji, otomobil, eğitim ve yaşam analizleri.' property='og:description'/>
+  </b:if>
+
+  <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+  <meta expr:content='data:blog.title' property='og:site_name'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta content='tr_TR' property='og:locale'/>
+  <meta content='summary_large_image' name='twitter:card'/>
+
+  <b:if cond='data:view.isSingleItem'>
+    <meta content='article' property='og:type'/>
+    <meta expr:content='data:blog.pageName' property='og:title'/>
+    <meta expr:content='data:blog.pageName' name='twitter:title'/>
+    <b:if cond='data:blog.postImageUrl'>
+      <meta expr:content='data:blog.postImageUrl' property='og:image'/>
+      <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
+      <meta content='1200' property='og:image:width'/>
+      <meta content='675' property='og:image:height'/>
+    </b:if>
+  <b:else/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:blog.title' property='og:title'/>
+  </b:if>
+
+  <!-- Google Analytics 4 (Korunan Mevcut Mülk: G-3ZGMGM6DV6) -->
+  <script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-3ZGMGM6DV6'/>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3ZGMGM6DV6');
+  </script>
+
+  <!-- Google AdSense Otomatik Reklamlar (Yayıncı kimliğinizi Blogger Para Kazanma sekmesinden bağladığınızda otomatik çalışır) -->
+
+  <b:skin><![CDATA[
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --max-w: 1180px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-dark: #60a5fa;
+      --accent-soft: #172554;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-dark); }
+    img { max-width: 100%; height: auto; }
+
+    /* Header & Sticky Navigation */
+    .dw-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .dw-header-top {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dw-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .dw-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .dw-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dw-search-form {
+      display: flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .dw-search-form input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      width: 160px;
+    }
+    .dw-search-form button, .dw-theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+    .dw-theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .dw-nav-wrap {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .dw-nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dw-nav::-webkit-scrollbar { display: none; }
+    .dw-nav a {
+      white-space: nowrap;
+      padding: 10px 13px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .dw-nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* AdSense CLS-Safe Containers */
+    .dw-ad-slot {
+      max-width: var(--max-w);
+      margin: 18px auto 0;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .dw-ad-inner {
+      min-height: 24px;
+      overflow: hidden;
+    }
+
+    /* Main Grid Layout */
+    .dw-container {
+      max-width: var(--max-w);
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Post Grid Cards (Home / Archive) */
+    .dw-section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dw-post-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .dw-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dw-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+    }
+    .dw-card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-alt);
+      overflow: hidden;
+      display: block;
+    }
+    .dw-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dw-card-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .dw-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .dw-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.38;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .dw-card-title a { color: inherit; }
+    .dw-card-title a:hover { color: var(--accent); }
+    .dw-card-snippet {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      flex: 1;
+    }
+    .dw-card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Single Article View */
+    .dw-single {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+    }
+    .dw-breadcrumb {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .dw-single-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    .dw-single-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dw-single-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0;
+    }
+    .dw-label-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .dw-share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 22px 0;
+    }
+    .dw-share-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff !important;
+    }
+    .dw-share-wa { background: #16a34a; }
+    .dw-share-x { background: #0f172a; }
+    .dw-share-tg { background: #0284c7; }
+    [data-theme="dark"] .dw-article { color: #e2e8f0 !important; }
+    [data-theme="dark"] .dw-article h2,
+    [data-theme="dark"] .dw-article h3 { color: #f8fafc !important; }
+    [data-theme="dark"] .dw-highlights,
+    [data-theme="dark"] .dw-faq,
+    [data-theme="dark"] .dw-related {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+
+    /* Sidebar */
+    .dw-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 108px;
+    }
+    .dw-widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .dw-widget h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .dw-cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dw-cat-list a {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dw-cat-list a:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Pagination */
+    .dw-pager {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 26px;
+      gap: 12px;
+    }
+    .dw-pager a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .dw-pager a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .dw-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 40px 20px 26px;
+      margin-top: 48px;
+    }
+    .dw-footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+    }
+    .dw-footer h4 {
+      color: #ffffff;
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+    .dw-footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dw-footer li { margin-bottom: 7px; font-size: 14px; }
+    .dw-footer a { color: #94a3b8; }
+    .dw-footer a:hover { color: #ffffff; }
+    .dw-footer-bottom {
+      max-width: var(--max-w);
+      margin: 26px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid #1e293b;
+      font-size: 13px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .dw-container { grid-template-columns: 1fr; }
+      .dw-sidebar { position: static; }
+      .dw-footer-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .dw-post-grid { grid-template-columns: 1fr; }
+      .dw-single { padding: 18px 16px; }
+      .dw-search-form input { width: 110px; }
+    }
+  ]]></b:skin>
+</head>
+<body>
+  <header class='dw-header'>
+    <div class='dw-header-top'>
+      <a class='dw-brand' expr:href='data:blog.homepageUrl'>
+        <span class='dw-brand-badge'>D</span>
+        <span><data:blog.title/></span>
+      </a>
+      <div class='dw-header-actions'>
+        <form action='/search' class='dw-search-form' method='get' role='search'>
+          <input aria-label='Sitede ara' name='q' placeholder='Gündemde ara...' type='search'/>
+          <button aria-label='Ara' type='submit'>&#128269;</button>
+        </form>
+        <button aria-label='Tema değiştir' class='dw-theme-btn' id='dwThemeToggle' type='button'>Tema</button>
+      </div>
+    </div>
+    <nav aria-label='Ana Kategoriler' class='dw-nav-wrap'>
+      <div class='dw-nav'>
+        <a expr:href='data:blog.homepageUrl'>Ana Sayfa</a>
+        <a href='/search/label/G%C3%BCndem'>Gündem</a>
+        <a href='/search/label/Ekonomi'>Ekonomi</a>
+        <a href='/search/label/Teknoloji'>Teknoloji</a>
+        <a href='/search/label/Otomobil'>Otomobil</a>
+        <a href='/search/label/E%C4%9Fitim'>Eğitim</a>
+        <a href='/search/label/Ya%C5%9Fam'>Yaşam</a>
+        <a href='/search/label/Spor'>Spor</a>
+        <a href='/search/label/K%C3%BClt%C3%BCr-Sanat'>Kültür-Sanat</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Üst Reklam Yuvası (Blogger Yerleşim Panelinden AdSense Gadget Eklenebilir) -->
+  <div class='dw-ad-slot'>
+    <div class='dw-ad-inner'>
+      <b:section id='ad-header' maxwidgets='1' name='Üst Reklam Alanı' showaddelement='yes'/>
+    </div>
+  </div>
+
+  <div class='dw-container'>
+    <main class='dw-main'>
+      <b:section id='main' maxwidgets='1' name='Ana İçerik' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Blog Kayıtları' type='Blog' version='2'>
+          <b:includable id='main'>
+            <b:if cond='data:view.isMultipleItems'>
+              <h1 class='dw-section-title'>
+                <b:if cond='data:view.isLabelSearch'>
+                  <span><data:view.search.label/> Haberleri</span>
+                <b:elseif cond='data:view.isSearch'/>
+                  <span>Arama Sonuçları: <data:view.search.query/></span>
+                <b:else/>
+                  <span>Son Dakika ve Öne Çıkan Gündem</span>
+                </b:if>
+              </h1>
+
+              <div class='dw-post-grid'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='dw-card'>
+                    <a class='dw-card-thumb' expr:href='data:post.url'>
+                      <b:if cond='data:post.featuredImage'>
+                        <img expr:alt='data:post.title' expr:src='data:post.featuredImage' height='360' loading='lazy' width='640'/>
+                      </b:if>
+                      <b:if cond='data:post.labels.first'>
+                        <span class='dw-card-cat'><data:post.labels.first.name/></span>
+                      </b:if>
+                    </a>
+                    <div class='dw-card-body'>
+                      <h2 class='dw-card-title'>
+                        <a expr:href='data:post.url'><data:post.title/></a>
+                      </h2>
+                      <p class='dw-card-snippet'>
+                        <b:eval expr='snippet(data:post.body, {length: 135, links: false, linebreaks: false})'/>
+                      </p>
+                      <div class='dw-card-meta'>
+                        <span><data:post.date/></span>
+                        <a expr:href='data:post.url'>Devamını Oku &#8594;</a>
+                      </div>
+                    </div>
+                  </article>
+                </b:loop>
+              </div>
+
+              <div class='dw-pager'>
+                <b:if cond='data:newerPageUrl'>
+                  <a expr:href='data:newerPageUrl'>&#8592; Daha Yeni Yazılar</a>
+                </b:if>
+                <b:if cond='data:olderPageUrl'>
+                  <a expr:href='data:olderPageUrl'>Daha Eski Yazılar &#8594;</a>
+                </b:if>
+              </div>
+
+            <b:else/>
+              <b:loop values='data:posts' var='post'>
+                <article class='dw-single'>
+                  <div class='dw-breadcrumb'>
+                    <a expr:href='data:blog.homepageUrl'>Ana Sayfa</a>
+                    <b:if cond='data:post.labels.first'>
+                      &#8250; <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                    </b:if>
+                  </div>
+
+                  <h1 class='dw-single-title'><data:post.title/></h1>
+
+                  <div class='dw-single-meta'>
+                    <span>Yazar: <strong>DipnotWeb Editör Ekibi</strong></span>
+                    <span>Yayın Tarihi: <time><data:post.date/></time></span>
+                  </div>
+
+                  <div class='dw-post-content'>
+                    <data:post.body/>
+                  </div>
+
+                  <b:if cond='data:post.labels'>
+                    <div class='dw-single-labels'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a class='dw-label-pill' expr:href='data:label.url'>#<data:label.name/></a>
+                      </b:loop>
+                    </div>
+                  </b:if>
+
+                  <b:if cond='data:view.isPost'>
+                    <div class='dw-share-bar'>
+                      <strong style='font-size:13px;'>Paylaş:</strong>
+                      <a class='dw-share-btn dw-share-wa' expr:href='&quot;https://wa.me/?text=&quot; + data:post.title + &quot; &quot; + data:post.canonicalUrl' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+                      <a class='dw-share-btn dw-share-x' expr:href='&quot;https://twitter.com/intent/tweet?text=&quot; + data:post.title + &quot;&amp;url=&quot; + data:post.canonicalUrl' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                      <a class='dw-share-btn dw-share-tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.canonicalUrl + &quot;&amp;text=&quot; + data:post.title' rel='noopener noreferrer' target='_blank'>Telegram</a>
+                    </div>
+                  </b:if>
+                </article>
+              </b:loop>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <!-- Yazı Altı Reklam Yuvası -->
+      <div class='dw-ad-inner' style='margin-top:20px;'>
+        <b:section id='ad-below-post' maxwidgets='1' name='Yazı Altı Reklam Alanı' showaddelement='yes'/>
+      </div>
+    </main>
+
+    <aside class='dw-sidebar'>
+      <!-- Kenar Çubuğu Reklam Yuvası -->
+      <b:section id='ad-sidebar' maxwidgets='2' name='Kenar Çubuğu Reklamları' showaddelement='yes'/>
+
+      <div class='dw-widget'>
+        <h3>Kategoriler</h3>
+        <ul class='dw-cat-list'>
+          <li><a href='/search/label/G%C3%BCndem'>Gündem</a></li>
+          <li><a href='/search/label/Ekonomi'>Ekonomi</a></li>
+          <li><a href='/search/label/Teknoloji'>Teknoloji</a></li>
+          <li><a href='/search/label/Otomobil'>Otomobil</a></li>
+          <li><a href='/search/label/E%C4%9Fitim'>Eğitim</a></li>
+          <li><a href='/search/label/Ya%C5%9Fam'>Yaşam</a></li>
+          <li><a href='/search/label/Spor'>Spor</a></li>
+          <li><a href='/search/label/K%C3%BClt%C3%BCr-Sanat'>Kültür-Sanat</a></li>
+        </ul>
+      </div>
+
+      <b:section id='sidebar-widgets' name='Kenar Çubuğu Araçları' showaddelement='yes'>
+        <b:widget id='PopularPosts1' locked='false' title='Çok Okunanlar' type='PopularPosts' version='2'/>
+      </b:section>
+    </aside>
+  </div>
+
+  <footer class='dw-footer'>
+    <div class='dw-footer-inner'>
+      <div>
+        <h4><data:blog.title/></h4>
+        <p style='font-size:14px;line-height:1.7;margin:0;color:#94a3b8;'>
+          Türkiye ve dünyadan son dakika gelişmeleri, ekonomi, teknoloji, otomobil, eğitim ve güncel trend analizleri. Tüm içerikler çoklu kaynak doğrulamasıyla özgün olarak hazırlanmaktadır.
+        </p>
+      </div>
+      <div>
+        <h4>Kategoriler</h4>
+        <ul>
+          <li><a href='/search/label/G%C3%BCndem'>Gündem</a></li>
+          <li><a href='/search/label/Ekonomi'>Ekonomi</a></li>
+          <li><a href='/search/label/Teknoloji'>Teknoloji</a></li>
+          <li><a href='/search/label/Otomobil'>Otomobil</a></li>
+          <li><a href='/search/label/E%C4%9Fitim'>Eğitim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kurumsal ve Yasal</h4>
+        <ul>
+          <li><a href='/p/hakkmzda-ve-yayn-ilkeleri.html'>Hakkımızda ve Yayın İlkeleri</a></li>
+          <li><a href='/p/gizlilik-politikas.html'>Gizlilik Politikası</a></li>
+          <li><a href='/p/cerez-politikas.html'>Çerez Politikası</a></li>
+          <li><a href='/p/kullanm-sartlar-ve-telif-hakk.html'>Kullanım Şartları ve Telif Hakkı</a></li>
+          <li><a href='/p/iletisim-ve-kunye.html'>İletişim ve Künye</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class='dw-footer-bottom'>
+      <span>&#169; 2026 <data:blog.title/>. Tüm hakları saklıdır.</span>
+      <span>Bağımsız Dijital Haber ve Analiz Yayını</span>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var saved = localStorage.getItem('dw-theme');
+      if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+      var btn = document.getElementById('dwThemeToggle');
+      if (btn) {
+        btn.addEventListener('click', function(){
+          var isDark = root.getAttribute('data-theme') === 'dark';
+          root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+          localStorage.setItem('dw-theme', isDark ? 'light' : 'dark');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
