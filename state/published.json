@@ -2,8 +2,34 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-25T08:57:40.663799+00:00",
+  "last_updated": "2026-12-25T13:58:50.568613+00:00",
   "posts": [
+    {
+      "post_id": "4154034457582247558",
+      "title": "İkinci El Araç Satışında 6 Bin Km Şartı Kalktı, Süre 4 Aya İndi",
+      "slug": "ikinci-el-arac-satisinda-6-bin-km-sarti-kalkti-sure-4-aya-indi",
+      "url": "https://dipnotweb.blogspot.com/2026/12/ikinci-el-arac-satsnda-6-bin-km-sart.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem",
+        "Otomobil"
+      ],
+      "keywords": [
+        "ikinci",
+        "el",
+        "araç",
+        "satışında",
+        "bin",
+        "km",
+        "şartı",
+        "kalktı"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@c90d7ef/images/2026/12/ikinci-el-arac-satisi-4-ay-ve-6-bin-km-sarti-degisti.webp",
+      "trend_query": "İkinci el araç ticaretinde 6 bin kilometre şartı kaldırıldı",
+      "published_at": "2026-12-25T16:58:50+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "1545684460471386839",
       "title": "Konut Tesliminde Yeni Dönem: Gecikmeye Daire Başı 570 Bin TL Ceza",
