@@ -2,8 +2,33 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-24T18:54:35.927928+00:00",
+  "last_updated": "2026-12-25T08:57:40.663799+00:00",
   "posts": [
+    {
+      "post_id": "1545684460471386839",
+      "title": "Konut Tesliminde Yeni Dönem: Gecikmeye Daire Başı 570 Bin TL Ceza",
+      "slug": "konut-tesliminde-yeni-donem-gecikmeye-daire-basi-570-bin-tl-ceza",
+      "url": "https://dipnotweb.blogspot.com/2026/12/konut-tesliminde-yeni-donem-gecikmeye.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "konut",
+        "tesliminde",
+        "dönem",
+        "gecikmeye",
+        "daire",
+        "başı",
+        "570",
+        "bin"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@b5639b6/images/2026/12/on-odemeli-konut-teslim-cezasi-resmi-gazete.webp",
+      "trend_query": "Konut satışında yeni dönem: Resmi Gazete'de yayımlandı! Evini zamanında teslim etmeyenler için yeni cezalar açıklandı",
+      "published_at": "2026-12-25T11:57:40+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "6982465446298434635",
       "title": "2026 PAEM 75 Komiser Yardımcısı Alımı Başvuru Şartları ve Takvimi",
