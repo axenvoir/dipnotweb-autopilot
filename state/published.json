@@ -2,8 +2,33 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-25T14:10:52.700149+00:00",
+  "last_updated": "2026-12-25T18:41:16.560478+00:00",
   "posts": [
+    {
+      "post_id": "7615064078397069925",
+      "title": "X Makaleler Özelliği Herkese Açıldı: Yeni Editör ve 25 Bin Karakter",
+      "slug": "x-makaleler-ozelligi-herkese-acildi-yeni-editor-ve-25-bin-karakter",
+      "url": "https://dipnotweb.blogspot.com/2026/12/x-makaleler-ozelligi-herkese-acld-yeni.html",
+      "labels": [
+        "Gündem",
+        "Teknoloji"
+      ],
+      "keywords": [
+        "makaleler",
+        "özelliği",
+        "herkese",
+        "açıldı",
+        "editör",
+        "25",
+        "bin",
+        "karakter"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@c2e77f8/images/2026/12/x-makaleler-ozelligi-ucretsiz-oldu.webp",
+      "trend_query": "X'in ücretli makale özelliği herkes için ücretsiz oldu: Yeni editör iPhone'da, sırada Android var",
+      "published_at": "2026-12-25T21:41:16+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "1929926719378662221",
       "title": "Kentsel Dönüşüme 887 Milyar TL Kaynak: TOKİ 2026 Bilançosu Açıklandı",
