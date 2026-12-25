@@ -2,8 +2,34 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-25T13:58:50.568613+00:00",
+  "last_updated": "2026-12-25T14:10:52.700149+00:00",
   "posts": [
+    {
+      "post_id": "1929926719378662221",
+      "title": "Kentsel Dönüşüme 887 Milyar TL Kaynak: TOKİ 2026 Bilançosu Açıklandı",
+      "slug": "kentsel-donusume-887-milyar-tl-kaynak-toki-2026-bilancosu-aciklandi",
+      "url": "https://dipnotweb.blogspot.com/2026/12/kentsel-donusume-887-milyar-tl-kaynak.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem",
+        "Yaşam"
+      ],
+      "keywords": [
+        "kentsel",
+        "dönüşüme",
+        "887",
+        "milyar",
+        "tl",
+        "kaynak",
+        "toki",
+        "2026"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@7f61f9f/images/2026/12/kentsel-donusum-kaynagi-8-katina-cikti-toki-2026-bilancosu.webp",
+      "trend_query": "konut",
+      "published_at": "2026-12-25T17:10:52+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "4154034457582247558",
       "title": "İkinci El Araç Satışında 6 Bin Km Şartı Kalktı, Süre 4 Aya İndi",
