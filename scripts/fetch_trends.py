@@ -180,7 +180,7 @@ def score_candidate(cand: dict[str, Any], config: dict[str, Any], now: datetime)
     rpm_bonus = float(config.get("high_rpm_categories", {}).get(cat, 10))
 
     # Penalize ultra-ephemeral utility lookups with low editorial depth
-    low_depth_terms = ("ezan", "namaz vakit", "bölüm izle", "fragman izle", "canlı skor", "saat kaç")
+    low_depth_terms = ("ezan", "namaz vakit", "bölüm izle", "fragman izle", "canlı skor", "saat kaç", "hava durumu")
     headline_low = tr_lower(f"{cand.get('query', '')} {cand.get('headline', '')}")
     utility_penalty = 35.0 if any(t in headline_low for t in low_depth_terms) else 0.0
 

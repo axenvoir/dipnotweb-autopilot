@@ -65,14 +65,14 @@
     ]
   },
   "high_rpm_categories": {
-    "Ekonomi": 30,
-    "Teknoloji": 28,
-    "Otomobil": 25,
+    "Ekonomi": 38,
+    "Otomobil": 34,
+    "Teknoloji": 30,
     "Eğitim": 18,
-    "Yaşam": 14,
-    "Gündem": 12,
-    "Kültür-Sanat": 10,
-    "Spor": 8
+    "Yaşam": 10,
+    "Gündem": 10,
+    "Kültür-Sanat": 8,
+    "Spor": 6
   },
   "adsense_blocked_keywords": [
     "bahis", "iddaa tahmin", "casino", "kumar", "slot oyna", "deneme bonusu",

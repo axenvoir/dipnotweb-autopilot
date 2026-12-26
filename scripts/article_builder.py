@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 import json
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from text_utils import tokenize
@@ -178,6 +179,49 @@ def build_article_html(
                 "</div>"
             )
         parts.append("</section>")
+
+    # 6.5. Contextual Interactive Calculator CTA (Programmatic SEO Funnel)
+    registry_path = Path(__file__).resolve().parent.parent / "state" / "tools_registry.json"
+    if registry_path.exists():
+        try:
+            reg = json.loads(registry_path.read_text(encoding="utf-8"))
+            title_low = title.lower()
+            label_set = {l.lower() for l in labels}
+            best_tool = None
+            best_hits = 0
+            for t in reg.get("tools", []):
+                if not t.get("url"):
+                    continue
+                hits = sum(2 for kw in t.get("keywords", []) if kw.lower() in title_low)
+                if any(c.lower() in label_set for c in t.get("categories", [])):
+                    hits += 1
+                if hits > best_hits:
+                    best_hits = hits
+                    best_tool = t
+            if not best_tool and reg.get("hub", {}).get("url") and (label_set & {"ekonomi", "otomobil", "yaşam"}):
+                best_tool = {
+                    "title": reg["hub"]["title"],
+                    "short_desc": "Emekli maaşı, kıdem tazminatı, kredi taksiti, araç ÖTV ve net maaş hesaplamalarını ücretsiz yapın.",
+                    "url": reg["hub"]["url"],
+                }
+            if best_tool and best_tool.get("url"):
+                parts.append(
+                    "<aside class='dw-tool-cta' style='margin:28px 0;padding:20px 22px;"
+                    "border:1px solid #bfdbfe;background:linear-gradient(135deg,#eff6ff 0%,#f0f9ff 100%);"
+                    "border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;'>"
+                    "<div style='flex:1;min-width:220px;'>"
+                    "<div style='font-size:11.5px;font-weight:800;letter-spacing:0.04em;color:#2563eb;text-transform:uppercase;margin-bottom:4px;'>"
+                    "Ücretsiz İnteraktif Araç</div>"
+                    f"<div style='font-size:17px;font-weight:800;color:#0f172a;margin-bottom:4px;'>{_esc(best_tool['title'])}</div>"
+                    f"<div style='font-size:13.5px;color:#475569;line-height:1.5;'>{_esc(best_tool.get('short_desc', ''))}</div>"
+                    "</div>"
+                    f"<a href='{_esc(best_tool['url'])}' style='display:inline-block;padding:11px 18px;border-radius:10px;"
+                    "background:#2563eb;color:#ffffff;font-weight:800;font-size:13.5px;text-decoration:none;white-space:nowrap;'>"
+                    "Hemen Hesapla &#8594;</a>"
+                    "</aside>"
+                )
+        except Exception:
+            pass
 
     # 7. Automatic Internal Links ("İlginizi Çekebilir")
     related = select_related_posts(title, labels, published_state or {}, max_links=3)
