@@ -31,13 +31,14 @@ def main() -> int:
 
     post = client.get_post(blog_id, args.post_id)
     content = post.get("content", "")
-    old_urls = re.findall(r"https://cdn\.jsdelivr\.net/gh/axenvoir/dipnotweb-media@[^\"'\\s<>]+", content)
+    pattern = r"https://cdn\.jsdelivr\.net/gh/axenvoir/dipnotweb-media@[^\"'\s<>]+"
+    old_urls = re.findall(pattern, content)
     if not old_urls:
         print(json.dumps({"ok": False, "error": "Mevcut kapak görseli URL'si bulunamadı."}, ensure_ascii=False))
         return 1
 
     old_url = old_urls[0]
-    updated_content = content.replace(old_url, args.new_cover_url)
+    updated_content = re.sub(pattern, args.new_cover_url, content)
     res = client.patch_post(blog_id, args.post_id, {"content": updated_content})
 
     state_path = Path(args.state)
