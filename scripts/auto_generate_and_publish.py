@@ -31,7 +31,7 @@ from fetch_trends import collect_candidates
 from image_pipeline import optimize_to_webp
 from publish_post import publish_article
 from quality_gate import validate_article
-from text_utils import load_json, slugify
+from text_utils import load_json, slugify, tr_lower
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -296,11 +296,26 @@ def generate_cover_image(
     except Exception as exc:
         print(f"DEBUG: Imagen 3 API: {exc}")
 
-    # 2. Try authentic Wikimedia Commons editorial photo matching topic keywords
-    search_terms = []
+    # 2. Try authentic Wikimedia Commons editorial photo matching specific topic keywords
+    GENERIC_TERMS = {
+        "gündem", "yaşam", "ekonomi", "teknoloji", "eğitim", "spor", "otomobil", "kültür-sanat",
+        "haber", "haberleri", "son dakika", "yeni", "detaylar", "açıklandı"
+    }
+    search_terms: list[str] = []
+    if prompt:
+        clean_p = re.sub(
+            r"(?i)^(editorial magazine photograph|photograph|illustration|cinematic lighting)[\s,:]*",
+            "",
+            prompt,
+        ).strip()
+        if clean_p and len(clean_p) >= 4:
+            search_terms.append(clean_p[:80])
     if keywords:
-        search_terms.extend(keywords)
-    search_terms.extend([prompt, category])
+        for kw in keywords:
+            clean_k = kw.strip()
+            if clean_k and tr_lower(clean_k) not in GENERIC_TERMS and len(clean_k) >= 3:
+                search_terms.append(clean_k)
+
     if fetch_topic_image_from_commons(search_terms, out_path):
         return out_path
 
