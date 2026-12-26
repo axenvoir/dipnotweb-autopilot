@@ -2,8 +2,33 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-26T08:05:42.887087+00:00",
+  "last_updated": "2026-12-26T08:16:23.138077+00:00",
   "posts": [
+    {
+      "post_id": "5374206265722504618",
+      "title": "Konya hava durumu: Yüksek kesimlerde kar, şehirde sağanak",
+      "slug": "konya-hava-durumu-yuksek-kesimlerde-kar-sehirde-saganak",
+      "url": "https://dipnotweb.blogspot.com/2026/12/konya-hava-durumu-yuksek-kesimlerde-kar.html",
+      "labels": [
+        "Gündem",
+        "Yaşam"
+      ],
+      "keywords": [
+        "konya",
+        "hava",
+        "durumu",
+        "yüksek",
+        "kesimlerde",
+        "kar",
+        "şehirde",
+        "sağanak"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@5b5dab5/images/2026/12/konya-hava-durumu-yuksek-kesimlerde-kar-sehirde-saganak.webp",
+      "trend_query": "konya hava durumu",
+      "published_at": "2026-12-26T11:16:22+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "3148387376119804747",
       "title": "Xbox Game Pass Aralık 2026 Fiyatları ve Yeni Dönem",
