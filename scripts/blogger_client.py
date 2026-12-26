@@ -167,6 +167,12 @@ class BloggerClient:
     def publish_draft_post(self, blog_id: str, post_id: str) -> dict[str, Any]:
         return self._request("POST", f"/blogs/{blog_id}/posts/{post_id}/publish")
 
+    def get_post(self, blog_id: str, post_id: str) -> dict[str, Any]:
+        return self._request("GET", f"/blogs/{blog_id}/posts/{post_id}")
+
+    def patch_post(self, blog_id: str, post_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return self._request("PATCH", f"/blogs/{blog_id}/posts/{post_id}", body=body)
+
     def list_pages(self, blog_id: str, status: str | None = None) -> list[dict[str, Any]]:
         params: dict[str, Any] = {"fetchBodies": "false"}
         if status:

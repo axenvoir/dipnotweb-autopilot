@@ -1,0 +1,46 @@
+name: Update Cover Image on Existing Blogger Post
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Blogger Post ID"
+        required: true
+        type: string
+      new_cover_url:
+        description: "New 1200x675 WebP CDN URL"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-cover:
+    runs-on: ubuntu-latest
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+
+    steps:
+      - name: Checkout autopilot repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update cover image in Blogger post
+        run: python3 scripts/update_post_cover.py --post-id "${{ inputs.post_id }}" --new-cover-url "${{ inputs.new_cover_url }}"
+
+      - name: Commit updated published state
+        run: |
+          git config user.name "DipnotWeb Autopilot"
+          git config user.email "autopilot@dipnotweb.local"
+          git add state/published.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update cover image for post ${{ inputs.post_id }}"
+            git push origin main
+          fi
