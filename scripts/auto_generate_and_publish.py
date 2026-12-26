@@ -12,7 +12,9 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -62,26 +64,45 @@ def _extract_json_object(text: str) -> dict[str, Any]:
     return json.loads(cleaned)
 
 
+def fetch_extra_news_context(query: str, max_items: int = 6) -> list[str]:
+    """Fetch live Turkish headlines from Google News RSS search (zero API key or billing required)."""
+    try:
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=tr&gl=TR&ceid=TR:tr"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            root = ET.fromstring(r.read())
+        results: list[str] = []
+        for item in root.findall("./channel/item")[:max_items]:
+            t = (item.findtext("title") or "").strip()
+            if t:
+                results.append(t)
+        return results
+    except Exception:
+        return []
+
+
 def generate_article_with_gemini(
     candidate: dict[str, Any],
     config: dict[str, Any],
     api_key: str,
 ) -> dict[str, Any]:
-    """Use Gemini 2.5 Flash with live Google Search grounding to author a 100% original Turkish article."""
-    news_lines = "\n".join(
-        f"- {n.get('source', 'Kaynak')}: {n.get('title', '')}"
-        for n in candidate.get("news_items", [])[:4]
-    )
+    """Use Gemini Flash with live Google News RSS context to author a 100% original Turkish article."""
+    query = candidate.get("query", "")
+    existing_items = [n.get("title", "") for n in candidate.get("news_items", []) if n.get("title")]
+    extra_items = fetch_extra_news_context(query)
+    all_context = list(dict.fromkeys(existing_items + extra_items))[:8]
+
+    news_lines = "\n".join(f"- {title}" for title in all_context) if all_context else f"- {candidate.get('headline', query)}"
     valid_cats = ", ".join(config.get("categories", ["Gündem"]))
 
     prompt = f"""Sen Türkiye'nin en profesyonel, güvenilir ve AdSense standartlarına tam uyumlu dijital haber ve analiz platformu DipnotWeb'in kıdemli ekonomi/gündem editörüsün.
 
-Aşağıdaki güncel Türkiye gündem konusunu Google Arama ile en az 3 güvenilir/resmi kaynaktan teyit ederek **%100 özgün, akıcı, haber-analiz ve rehber formatında** bir Türkçe makale hazırla:
+Aşağıdaki güncel Türkiye gündem konusunu güvenilir resmi verilere dayanarak **%100 özgün, akıcı, haber-analiz ve rehber formatında** bir Türkçe makale hazırla:
 
-- Gündem Sorgusu: {candidate.get('query')}
+- Gündem Sorgusu: {query}
 - Örnek Başlık: {candidate.get('headline')}
 - Tahmini Kategori: {candidate.get('category')}
-- Mevcut Kaynak Başlıkları:
+- Güncel Haber ve Kaynak Başlıkları:
 {news_lines}
 
 KRİTİK KURALLAR:
@@ -137,7 +158,6 @@ Geçerli ana kategoriler: {valid_cats}.
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
         "generationConfig": {
             "temperature": 0.65,
             "maxOutputTokens": 8192,
@@ -151,8 +171,8 @@ Geçerli ana kategoriler: {valid_cats}.
             parts = resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
             full_text = "\n".join(p.get("text", "") for p in parts if "text" in p)
             article = _extract_json_object(full_text)
-            article["trend_query"] = candidate.get("query", "")
-            article["source_snippets"] = [n.get("title", "") for n in candidate.get("news_items", []) if n.get("title")]
+            article["trend_query"] = query
+            article["source_snippets"] = all_context
             return article
         except Exception as exc:
             last_err = exc
