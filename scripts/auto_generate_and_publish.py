@@ -16,6 +16,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -25,9 +26,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+from article_builder import build_article_html
 from fetch_trends import collect_candidates
 from image_pipeline import optimize_to_webp
 from publish_post import publish_article
+from quality_gate import validate_article
 from text_utils import load_json, slugify
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
@@ -202,8 +205,64 @@ def _generate_fallback_editorial_image(out_png: Path, category: str) -> None:
     img.save(out_png, "PNG")
 
 
-def generate_cover_image(prompt: str, category: str, api_key: str, out_path: Path) -> Path:
-    """Generate a 16:9 original image representing the article topic via Imagen 3 or Gemini."""
+def fetch_topic_image_from_commons(keywords: list[str], out_path: Path) -> bool:
+    """Search Wikimedia Commons for an authentic editorial photo matching topic keywords, crop to 16:9 1200x675."""
+    headers = {"User-Agent": "DipnotWebAutopilot/1.0 (contact@dipnotweb.blogspot.com)"}
+    for kw in keywords:
+        clean_kw = kw.strip()
+        if not clean_kw or len(clean_kw) < 3:
+            continue
+        url = (
+            f"https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+            f"&gsrsearch={urllib.parse.quote(clean_kw)}&gsrnamespace=6&gsrlimit=5"
+            f"&prop=imageinfo&iiprop=url|size|mime&format=json"
+        )
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                pages = data.get("query", {}).get("pages", {})
+                for pid, p in pages.items():
+                    ii = p.get("imageinfo", [{}])[0]
+                    mime = ii.get("mime", "")
+                    width = ii.get("width", 0)
+                    height = ii.get("height", 0)
+                    img_url = ii.get("url")
+                    if mime in ("image/jpeg", "image/png") and width >= 800 and width > height and img_url:
+                        img_req = urllib.request.Request(img_url, headers=headers)
+                        with urllib.request.urlopen(img_req, timeout=20) as img_resp:
+                            raw_data = img_resp.read()
+                        with Image.open(BytesIO(raw_data)) as im:
+                            if im.mode != "RGB":
+                                im = im.convert("RGB")
+                            target_w, target_h = 1200, 675
+                            target_ratio = target_w / target_h
+                            current_ratio = im.width / im.height
+                            if current_ratio > target_ratio:
+                                new_w = int(im.height * target_ratio)
+                                offset = (im.width - new_w) // 2
+                                im = im.crop((offset, 0, offset + new_w, im.height))
+                            else:
+                                new_h = int(im.width / target_ratio)
+                                offset = (im.height - new_h) // 3
+                                im = im.crop((0, offset, im.width, offset + new_h))
+                            final_im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                            final_im.save(out_path, "PNG")
+                            print(f"Konuyla tam uyumlu editoryal fotoğraf bulundu ({clean_kw}): {p.get('title')}")
+                            return True
+        except Exception:
+            continue
+    return False
+
+
+def generate_cover_image(
+    prompt: str,
+    category: str,
+    api_key: str,
+    out_path: Path,
+    keywords: list[str] | None = None,
+) -> Path:
+    """Generate a 16:9 original image representing the article topic via Imagen 3 or relevant photo search."""
     clean_prompt = (
         f"Editorial magazine photograph, cinematic lighting, realistic detail, 8k resolution, crisp focus: {prompt}. "
         "Strictly no text, no letters, no numbers, no words, no watermark, no logos."
@@ -232,28 +291,21 @@ def generate_cover_image(prompt: str, category: str, api_key: str, out_path: Pat
             if predictions and predictions[0].get("bytesBase64Encoded"):
                 raw_bytes = base64.b64decode(predictions[0]["bytesBase64Encoded"])
                 out_path.write_bytes(raw_bytes)
+                print("Imagen 3 ile 16:9 özgün kapak görseli başarıyla üretildi.")
                 return out_path
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"DEBUG: Imagen 3 API: {exc}")
 
-    # 2. Try Gemini generateContent image modalities if supported
-    for model in ("gemini-2.0-flash-exp", "gemini-2.0-flash"):
-        try:
-            payload = {
-                "contents": [{"parts": [{"text": clean_prompt}]}],
-                "generationConfig": {"responseModalities": ["IMAGE"]},
-            }
-            resp = _gemini_post(model, api_key, payload, timeout=90)
-            for cand in resp.get("candidates", []):
-                for part in cand.get("content", {}).get("parts", []):
-                    inline = part.get("inlineData") or part.get("inline_data")
-                    if inline and inline.get("data"):
-                        out_path.write_bytes(base64.b64decode(inline["data"]))
-                        return out_path
-        except Exception:
-            continue
+    # 2. Try authentic Wikimedia Commons editorial photo matching topic keywords
+    search_terms = []
+    if keywords:
+        search_terms.extend(keywords)
+    search_terms.extend([prompt, category])
+    if fetch_topic_image_from_commons(search_terms, out_path):
+        return out_path
 
     # 3. Fallback to category-branded geometric cover
+    print(f"Kategoriye özel editoryal grafik kapak görseli oluşturuluyor ({category}).")
     _generate_fallback_editorial_image(out_path, category)
     return out_path
 
@@ -329,33 +381,69 @@ def main() -> int:
         print(json.dumps({"ok": False, "error": "Uygun yeni gündem adayı bulunamadı."}, ensure_ascii=False))
         return 1
 
-    chosen = candidates[0]
-    article = generate_article_with_gemini(chosen, config, api_key)
+    last_error: Any = None
+    for cand_idx, chosen in enumerate(candidates):
+        cand_query = chosen.get("query", "")
+        cand_cat = chosen.get("category", "Gündem")
+        print(f"[{cand_idx+1}/{len(candidates)}] Aday işleniyor: '{cand_query}' ({cand_cat}) - {chosen.get('headline')}")
+        try:
+            article = generate_article_with_gemini(chosen, config, api_key)
 
-    with tempfile.TemporaryDirectory() as tmp:
-        raw_img = Path(tmp) / "cover.png"
-        generate_cover_image(
-            article.get("cover_image_prompt", article["title"]),
-            chosen.get("category", "Gündem"),
-            api_key,
-            raw_img,
-        )
-        if args.dry_run:
-            article["cover_image_url"] = "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@main/images/dry-run.webp"
-        else:
-            article["cover_image_url"] = upload_cover_to_media_repo(raw_img, article["title"], config)
+            # Kalite kapısı ön testi (görsel oluşturup CDN'e basmadan önce içerik, başlık benzerliği ve AdSense kurallarını sına)
+            temp_article = dict(article)
+            temp_article["cover_image_url"] = "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@main/images/dry-run.webp"
+            draft_html = build_article_html(temp_article, config, state)
+            pre_check = validate_article(
+                title=temp_article["title"],
+                html_content=draft_html,
+                labels=temp_article.get("labels", []),
+                config=config,
+                published_state=state,
+                source_snippets=temp_article.get("source_snippets", []),
+                check_remote_image=False,
+            )
+            if not pre_check["passed"]:
+                print(f"UYARI: Kalite kapısı reddetti ({cand_query}): {pre_check['errors']}. Sıradaki adaya geçiliyor.")
+                last_error = f"Kalite kapısı: {pre_check['errors']}"
+                continue
 
-    result = publish_article(
-        article=article,
-        config=config,
-        state_path=state_path,
-        is_draft=args.draft,
-        dry_run=args.dry_run,
-        check_remote_image=not args.dry_run,
-        git_sync=False,
-    )
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result["status"] in {"published", "draft_created", "dry_run_passed"} else 1
+            with tempfile.TemporaryDirectory() as tmp:
+                raw_img = Path(tmp) / "cover.png"
+                keywords = [cand_query, chosen.get("headline", ""), cand_cat]
+                generate_cover_image(
+                    article.get("cover_image_prompt", article["title"]),
+                    cand_cat,
+                    api_key,
+                    raw_img,
+                    keywords=keywords,
+                )
+                if args.dry_run:
+                    article["cover_image_url"] = "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@main/images/dry-run.webp"
+                else:
+                    article["cover_image_url"] = upload_cover_to_media_repo(raw_img, article["title"], config)
+
+            result = publish_article(
+                article=article,
+                config=config,
+                state_path=state_path,
+                is_draft=args.draft,
+                dry_run=args.dry_run,
+                check_remote_image=not args.dry_run,
+                git_sync=False,
+            )
+            if result.get("status") in {"published", "draft_created", "dry_run_passed"}:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return 0
+            else:
+                last_error = result.get("error", "Bilinmeyen yayın hatası")
+                print(f"Yayınlama başarısız ({cand_query}): {last_error}. Sıradaki adaya geçiliyor.")
+        except Exception as exc:
+            print(f"Aday '{cand_query}' işlenirken hata: {exc}. Sıradaki adaya geçiliyor...")
+            last_error = exc
+            continue
+
+    print(json.dumps({"ok": False, "error": f"Tüm adaylar başarısız oldu: {last_error}"}, ensure_ascii=False))
+    return 1
 
 
 if __name__ == "__main__":

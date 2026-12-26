@@ -188,7 +188,32 @@ def score_candidate(cand: dict[str, Any], config: dict[str, Any], now: datetime)
     return round(max(1.0, (t_score + fresh_score + sources_bonus + rpm_bonus - utility_penalty) * weight), 2)
 
 
-def is_duplicate(headline: str, query: str, existing_titles: list[str], threshold: float) -> bool:
+def is_duplicate(
+    headline: str,
+    query: str,
+    existing_titles: list[str],
+    existing_queries: list[str] | None = None,
+    threshold: float = 0.52,
+) -> bool:
+    q_norm = tr_lower(query).strip()
+    h_norm = tr_lower(headline).strip()
+
+    # 1. Exact or substring match against previous trend queries
+    if existing_queries:
+        for eq in existing_queries:
+            eq_norm = tr_lower(eq).strip()
+            if not eq_norm:
+                continue
+            if q_norm == eq_norm or (len(q_norm) >= 4 and q_norm in eq_norm) or (len(eq_norm) >= 4 and eq_norm in q_norm):
+                return True
+
+    # 2. Check query as substring of previous titles (e.g. 'xbox game pass' in title)
+    if len(q_norm) >= 4:
+        for prev in existing_titles:
+            if q_norm in tr_lower(prev):
+                return True
+
+    # 3. Fuzzy title similarity
     for prev in existing_titles:
         if title_similarity(headline, prev) >= threshold or title_similarity(query, prev) >= threshold:
             return True
@@ -205,6 +230,7 @@ def collect_candidates(
     blocked_kws = config.get("adsense_blocked_keywords", [])
     threshold = float(config.get("quality_rules", {}).get("dedup_similarity_threshold", 0.52))
     existing_titles = [p.get("title", "") for p in published_state.get("posts", []) if p.get("title")]
+    existing_queries = [p.get("trend_query", "") for p in published_state.get("posts", []) if p.get("trend_query")]
 
     raw_items: list[dict[str, Any]] = []
     feed_errors: list[str] = []
@@ -236,10 +262,10 @@ def collect_candidates(
             continue
 
         # 2. Deduplication against published history & current batch
-        if is_duplicate(item["headline"], item["query"], existing_titles, threshold):
+        if is_duplicate(item["headline"], item["query"], existing_titles, existing_queries, threshold):
             rejected_duplicate += 1
             continue
-        if is_duplicate(item["headline"], item["query"], seen_headlines, 0.55):
+        if is_duplicate(item["headline"], item["query"], seen_headlines, None, 0.55):
             continue
 
         category = classify_category(combined_text, config)

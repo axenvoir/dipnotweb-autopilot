@@ -83,7 +83,8 @@
     "intihar yöntemi", "kendine zarar", "vahşet görüntü", "kanlı görüntü",
     "ceset fotoğraf", "cansız beden", "işkence", "silah satışı", "ruhsatsız silah",
     "kanser kesin çözüm", "mucize zayıflama ilacı", "garantili zenginlik",
-    "ponzi", "saadet zinciri", "kumarhane"
+    "ponzi", "saadet zinciri", "kumarhane",
+    "hayatını kaybetti", "öldü", "öldürüldü", "cinayet", "can verdi", "feci kaza", "ağır yaralandı"
   ],
   "trend_feeds": [
     {
