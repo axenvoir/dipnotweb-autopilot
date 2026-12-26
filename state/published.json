@@ -2,8 +2,34 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-25T18:41:16.560478+00:00",
+  "last_updated": "2026-12-26T08:01:52.608787+00:00",
   "posts": [
+    {
+      "post_id": "109037293483642464",
+      "title": "İlk Arabasını Alacaklara Ucuz Togg Müjdesi: 2027 Ortasında Geliyor",
+      "slug": "ilk-arabasini-alacaklara-ucuz-togg-mujdesi-2027-ortasinda-geliyor",
+      "url": "https://dipnotweb.blogspot.com/2026/12/ilk-arabasn-alacaklara-ucuz-togg.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem",
+        "Otomobil"
+      ],
+      "keywords": [
+        "ilk",
+        "arabasını",
+        "alacaklara",
+        "ucuz",
+        "togg",
+        "müjdesi",
+        "2027",
+        "ortasında"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@b299cd1/images/2026/12/ilk-arabasini-alacaklara-ucuz-togg-modeli-2027-ortasinda-geliyor.webp",
+      "trend_query": "ilk arabasını alacaklara",
+      "published_at": "2026-12-26T11:01:52+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "7615064078397069925",
       "title": "X Makaleler Özelliği Herkese Açıldı: Yeni Editör ve 25 Bin Karakter",
