@@ -1,0 +1,126 @@
+{
+  "updated_at": "2026-12-26T19:10:32.972925+00:00",
+  "hub": {
+    "title": "Hesaplama Araçları Merkezi",
+    "page_id": "3481134792668037335",
+    "url": "https://dipnotweb.blogspot.com/p/hesaplama-araclar-merkezi.html",
+    "action": "created"
+  },
+  "tools": [
+    {
+      "key": "emekli",
+      "title": "Emekli Maaşı ve Zam Hesaplama Aracı",
+      "badge": "Ekonomi & SGK",
+      "short_desc": "Kök maaş, zam oranı, %4 ek ödeme ve taban aylık desteğine göre yeni emekli maaşınızı hesaplayın.",
+      "keywords": [
+        "emekli",
+        "kök maaş",
+        "ssk",
+        "bağ-kur",
+        "en düşük emekli",
+        "taban aylık",
+        "sgk",
+        "zam"
+      ],
+      "categories": [
+        "Ekonomi",
+        "Yaşam"
+      ],
+      "page_id": "5126000966598281585",
+      "url": "https://dipnotweb.blogspot.com/p/emekli-maas-ve-zam-hesaplama-arac.html",
+      "action": "created"
+    },
+    {
+      "key": "kidem",
+      "title": "Kıdem ve İhbar Tazminatı Hesaplama Aracı",
+      "badge": "Çalışma Hayatı",
+      "short_desc": "Brüt maaş, kıdem tavanı ve çalışma sürenize göre net kıdem ve ihbar tazminatınızı hesaplayın.",
+      "keywords": [
+        "kıdem",
+        "tazminat",
+        "ihbar",
+        "işten çıkış",
+        "çalışan",
+        "işçi",
+        "memur",
+        "asgari ücret"
+      ],
+      "categories": [
+        "Ekonomi",
+        "Yaşam"
+      ],
+      "page_id": "4168060587329601074",
+      "url": "https://dipnotweb.blogspot.com/p/kdem-ve-ihbar-tazminat-hesaplama-arac.html",
+      "action": "created"
+    },
+    {
+      "key": "kredi",
+      "title": "Kredi Taksit ve Faiz Maliyeti Hesaplama Aracı",
+      "badge": "Bankacılık & Finans",
+      "short_desc": "İhtiyaç, taşıt ve konut kredilerinde KKDF ve BSMV dahil aylık taksit ve toplam geri ödemeyi görün.",
+      "keywords": [
+        "kredi",
+        "faiz",
+        "merkez bankası",
+        "tcmb",
+        "konut",
+        "toki",
+        "banka",
+        "taksit",
+        "enflasyon",
+        "ekonomi"
+      ],
+      "categories": [
+        "Ekonomi"
+      ],
+      "page_id": "7007013814094048137",
+      "url": "https://dipnotweb.blogspot.com/p/kredi-taksit-ve-faiz-maliyeti-hesaplama.html",
+      "action": "created"
+    },
+    {
+      "key": "otv",
+      "title": "Araç ÖTV ve Anahtar Teslim Fiyat Hesaplama",
+      "badge": "Otomobil & Vergi",
+      "short_desc": "Elektrikli (Togg/EV) ve içten yanmalı araçlarda matrah, ÖTV, %20 KDV ve anahtar teslim fiyatı hesaplayın.",
+      "keywords": [
+        "ötv",
+        "otomobil",
+        "araç",
+        "togg",
+        "elektrikli",
+        "sıfır araç",
+        "ikinci el",
+        "suv",
+        "mtv",
+        "araba"
+      ],
+      "categories": [
+        "Otomobil"
+      ],
+      "page_id": "5598625393060967981",
+      "url": "https://dipnotweb.blogspot.com/p/arac-otv-ve-anahtar-teslim-fiyat.html",
+      "action": "created"
+    },
+    {
+      "key": "maas",
+      "title": "Brütten Nete Maaş Hesaplama Aracı",
+      "badge": "Maaş & Vergi",
+      "short_desc": "SGK işçi, işsizlik, gelir vergisi dilimi ve damga vergisi kesintileri sonrası net maaşınızı görün.",
+      "keywords": [
+        "maaş",
+        "brüt",
+        "net maaş",
+        "vergi dilimi",
+        "gelir vergisi",
+        "asgari ücret",
+        "bordro"
+      ],
+      "categories": [
+        "Ekonomi"
+      ],
+      "page_id": "7830019586181263670",
+      "url": "https://dipnotweb.blogspot.com/p/brutten-nete-maas-hesaplama-arac.html",
+      "action": "created"
+    }
+  ]
+}
