@@ -736,9 +736,43 @@
     [data-theme="dark"] .dw-faq li { color: #cbd5e1 !important; }
     [data-theme="dark"] .dw-related > div:first-child { color: #93c5fd !important; }
     [data-theme="dark"] .dw-related a { color: #60a5fa !important; }
+    [data-theme="dark"] .dw-tool-cta {
+      background: #172554 !important;
+      border-color: #1e40af !important;
+    }
+    [data-theme="dark"] .dw-tool-cta div { color: #e2e8f0 !important; }
     [data-theme="dark"] .dw-editorial-note {
       color: #94a3b8 !important;
       border-top-color: #334155 !important;
+    }
+    .dw-nav a.dw-nav-tools {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .dw-tool-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dw-tool-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .dw-tool-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
     [data-theme="dark"] .dw-article table th {
       background: #1e293b !important;
@@ -991,6 +1025,7 @@
     <nav aria-label='Ana Kategoriler' class='dw-nav-wrap'>
       <div class='dw-nav'>
         <a expr:href='data:blog.homepageUrl'>Ana Sayfa</a>
+        <a class='dw-nav-tools' href='/p/hesaplama-araclar-merkezi.html'>Hesaplama Araçları</a>
         <a href='/search/label/G%C3%BCndem'>Gündem</a>
         <a href='/search/label/Ekonomi'>Ekonomi</a>
         <a href='/search/label/Teknoloji'>Teknoloji</a>
@@ -1143,6 +1178,17 @@
       <b:section id='sidebar-widgets' name='Kenar Çubuğu Araçları' showaddelement='yes'>
         <b:widget id='PopularPosts1' locked='false' title='Çok Okunanlar' type='PopularPosts' version='2'/>
       </b:section>
+
+      <div class='dw-widget'>
+        <h3 class='dw-widget-title'>Hesaplama Araçları</h3>
+        <ul class='dw-tool-links'>
+          <li><a href='/p/emekli-maas-ve-zam-hesaplama-arac.html'><span>Emekli Maaşı &amp; Zam</span><span>&#8594;</span></a></li>
+          <li><a href='/p/kdem-ve-ihbar-tazminat-hesaplama-arac.html'><span>Kıdem &amp; İhbar Tazminatı</span><span>&#8594;</span></a></li>
+          <li><a href='/p/kredi-taksit-ve-faiz-maliyeti-hesaplama.html'><span>Kredi Taksit Hesaplama</span><span>&#8594;</span></a></li>
+          <li><a href='/p/arac-otv-ve-anahtar-teslim-fiyat.html'><span>Araç ÖTV &amp; Fiyat</span><span>&#8594;</span></a></li>
+          <li><a href='/p/brutten-nete-maas-hesaplama-arac.html'><span>Brütten Nete Maaş</span><span>&#8594;</span></a></li>
+        </ul>
+      </div>
 
       <div class='dw-widget'>
         <h3 class='dw-widget-title'>Kategoriler</h3>
