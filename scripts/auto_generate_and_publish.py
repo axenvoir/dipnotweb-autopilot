@@ -255,6 +255,116 @@ def fetch_topic_image_from_commons(keywords: list[str], out_path: Path) -> bool:
     return False
 
 
+def _save_cropped_16x9(raw_data: bytes, out_path: Path) -> bool:
+    """Validate downloaded image bytes via Pillow and smart-crop to 1200x675 PNG."""
+    with Image.open(BytesIO(raw_data)) as im:
+        if im.width < 600 or im.height < 340:
+            return False
+        if im.mode != "RGB":
+            im = im.convert("RGB")
+        target_w, target_h = 1200, 675
+        target_ratio = target_w / target_h
+        current_ratio = im.width / im.height
+        if current_ratio > target_ratio:
+            new_w = int(im.height * target_ratio)
+            offset = (im.width - new_w) // 2
+            im = im.crop((offset, 0, offset + new_w, im.height))
+        else:
+            new_h = int(im.width / target_ratio)
+            offset = (im.height - new_h) // 3
+            im = im.crop((0, offset, im.width, offset + new_h))
+        final_im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        final_im.save(out_path, "PNG")
+        return True
+
+
+def _generate_pollinations_ai_image(prompt: str, out_path: Path) -> bool:
+    """Generate a 100% original 1200x675 editorial cover via Pollinations AI (no API key required)."""
+    try:
+        short_prompt = prompt[:260].strip()
+        encoded = urllib.parse.quote(short_prompt, safe="")
+        seed = abs(hash(short_prompt)) % 999999
+        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1200&height=675&nologo=true&seed={seed}"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "DipnotWebAutopilot/1.0 (+https://dipnotweb.blogspot.com)"},
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            raw_data = resp.read()
+            if "image" not in ctype or len(raw_data) < 15000:
+                return False
+            if _save_cropped_16x9(raw_data, out_path):
+                print("Pollinations AI ile %100 özgün 16:9 editoryal kapak görseli üretildi.")
+                return True
+    except Exception as exc:
+        print(f"DEBUG: Pollinations AI: {exc}")
+    return False
+
+
+def _fetch_pixabay_image(keywords: list[str], out_path: Path) -> bool:
+    """Fetch high-res editorial photo from Pixabay API when PIXABAY_API_KEY is configured."""
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return False
+    for kw in keywords:
+        clean_kw = kw.strip()[:80]
+        if len(clean_kw) < 3:
+            continue
+        try:
+            url = (
+                f"https://pixabay.com/api/?key={urllib.parse.quote(key)}"
+                f"&q={urllib.parse.quote(clean_kw)}&image_type=photo&orientation=horizontal&safesearch=true&per_page=5"
+            )
+            req = urllib.request.Request(url, headers={"User-Agent": "DipnotWebAutopilot/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for hit in data.get("hits", []):
+                    img_url = hit.get("largeImageURL") or hit.get("webformatURL")
+                    if not img_url:
+                        continue
+                    with urllib.request.urlopen(urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as ir:
+                        if _save_cropped_16x9(ir.read(), out_path):
+                            print(f"Pixabay üzerinden konuyla uyumlu fotoğraf bulundu ({clean_kw}).")
+                            return True
+        except Exception:
+            continue
+    return False
+
+
+def _fetch_unsplash_image(keywords: list[str], out_path: Path) -> bool:
+    """Fetch magazine-quality photo from Unsplash API when UNSPLASH_ACCESS_KEY is configured."""
+    key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    if not key:
+        return False
+    for kw in keywords:
+        clean_kw = kw.strip()[:80]
+        if len(clean_kw) < 3:
+            continue
+        try:
+            url = (
+                f"https://api.unsplash.com/search/photos?query={urllib.parse.quote(clean_kw)}"
+                "&orientation=landscape&per_page=5&content_filter=high"
+            )
+            req = urllib.request.Request(
+                url,
+                headers={"Authorization": f"Client-ID {key}", "User-Agent": "DipnotWebAutopilot/1.0"},
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                for item in data.get("results", []):
+                    img_url = (item.get("urls") or {}).get("regular")
+                    if not img_url:
+                        continue
+                    with urllib.request.urlopen(urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as ir:
+                        if _save_cropped_16x9(ir.read(), out_path):
+                            print(f"Unsplash üzerinden konuyla uyumlu fotoğraf bulundu ({clean_kw}).")
+                            return True
+        except Exception:
+            continue
+    return False
+
+
 def generate_cover_image(
     prompt: str,
     category: str,
@@ -262,41 +372,17 @@ def generate_cover_image(
     out_path: Path,
     keywords: list[str] | None = None,
 ) -> Path:
-    """Generate a 16:9 original image representing the article topic via Imagen 3 or relevant photo search."""
+    """Generate a 16:9 original image representing the article topic via AI or curated photo APIs."""
     clean_prompt = (
-        f"Editorial magazine photograph, cinematic lighting, realistic detail, 8k resolution, crisp focus: {prompt}. "
+        f"Editorial magazine photograph, cinematic lighting, realistic detail, crisp focus: {prompt}. "
         "Strictly no text, no letters, no numbers, no words, no watermark, no logos."
     )
-    # 1. Try Imagen 3.0 via Generative Language API :predict
-    try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
-        payload = {
-            "instances": [{"prompt": clean_prompt}],
-            "parameters": {
-                "sampleCount": 1,
-                "aspectRatio": "16:9",
-                "outputMimeType": "image/jpeg",
-            },
-        }
-        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        req = urllib.request.Request(
-            url,
-            data=data,
-            method="POST",
-            headers={"Content-Type": "application/json; charset=utf-8"},
-        )
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            resp_data = json.loads(resp.read().decode("utf-8"))
-            predictions = resp_data.get("predictions", [])
-            if predictions and predictions[0].get("bytesBase64Encoded"):
-                raw_bytes = base64.b64decode(predictions[0]["bytesBase64Encoded"])
-                out_path.write_bytes(raw_bytes)
-                print("Imagen 3 ile 16:9 özgün kapak görseli başarıyla üretildi.")
-                return out_path
-    except Exception as exc:
-        print(f"DEBUG: Imagen 3 API: {exc}")
 
-    # 2. Try authentic Wikimedia Commons editorial photo matching specific topic keywords
+    # 1. Try Pollinations AI (100% original 1200x675 editorial cover, zero API key required)
+    if _generate_pollinations_ai_image(clean_prompt, out_path):
+        return out_path
+
+    # 2. Build clean topic search terms (exclude generic category names)
     GENERIC_TERMS = {
         "gündem", "yaşam", "ekonomi", "teknoloji", "eğitim", "spor", "otomobil", "kültür-sanat",
         "haber", "haberleri", "son dakika", "yeni", "detaylar", "açıklandı"
@@ -316,10 +402,17 @@ def generate_cover_image(
             if clean_k and tr_lower(clean_k) not in GENERIC_TERMS and len(clean_k) >= 3:
                 search_terms.append(clean_k)
 
+    # 3. Try Unsplash / Pixabay if optional API keys are configured
+    if _fetch_unsplash_image(search_terms, out_path):
+        return out_path
+    if _fetch_pixabay_image(search_terms, out_path):
+        return out_path
+
+    # 4. Try authentic Wikimedia Commons editorial photo matching specific topic keywords
     if fetch_topic_image_from_commons(search_terms, out_path):
         return out_path
 
-    # 3. Fallback to category-branded geometric cover
+    # 5. Fallback to category-branded geometric cover
     print(f"Kategoriye özel editoryal grafik kapak görseli oluşturuluyor ({category}).")
     _generate_fallback_editorial_image(out_path, category)
     return out_path
