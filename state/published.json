@@ -2,8 +2,32 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-26T08:01:52.608787+00:00",
+  "last_updated": "2026-12-26T08:05:42.887087+00:00",
   "posts": [
+    {
+      "post_id": "3148387376119804747",
+      "title": "Xbox Game Pass Aralık 2026 Fiyatları ve Yeni Dönem",
+      "slug": "xbox-game-pass-aralik-2026-fiyatlari-ve-yeni-donem",
+      "url": "https://dipnotweb.blogspot.com/",
+      "labels": [
+        "Gündem",
+        "Teknoloji"
+      ],
+      "keywords": [
+        "xbox",
+        "game",
+        "pass",
+        "aralık",
+        "2026",
+        "fiyatları",
+        "dönem"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@71c1171/images/2026/12/xbox-game-pass-aralik-2026-fiyatlari-ve-yeni-donem.webp",
+      "trend_query": "xbox game pass",
+      "published_at": "2026-12-26T11:05:42+03:00",
+      "is_draft": true,
+      "quality_score": 100
+    },
     {
       "post_id": "109037293483642464",
       "title": "İlk Arabasını Alacaklara Ucuz Togg Müjdesi: 2027 Ortasında Geliyor",
