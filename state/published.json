@@ -2,8 +2,33 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-26T08:16:23.138077+00:00",
+  "last_updated": "2026-12-26T16:11:02.178787+00:00",
   "posts": [
+    {
+      "post_id": "7084692638754437882",
+      "title": "HABAŞ'ın yeni yerli otomobili yolda: Modeller ve test süreci",
+      "slug": "habas-in-yeni-yerli-otomobili-yolda-modeller-ve-test-sureci",
+      "url": "https://dipnotweb.blogspot.com/2026/12/habasn-yeni-yerli-otomobili-yolda.html",
+      "labels": [
+        "Gündem",
+        "Otomobil"
+      ],
+      "keywords": [
+        "habaş",
+        "ın",
+        "yerli",
+        "otomobili",
+        "yolda",
+        "modeller",
+        "test",
+        "süreci"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@6db413f/images/2026/12/habas-in-yeni-yerli-otomobili-yolda-modeller-ve-test-sureci.webp",
+      "trend_query": "habaş",
+      "published_at": "2026-12-26T19:11:01+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "5374206265722504618",
       "title": "Konya hava durumu: Yüksek kesimlerde kar, şehirde sağanak",
