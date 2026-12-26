@@ -132,7 +132,7 @@
     #HTML6, #Label1 { display: none !important; }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       padding: 0;
@@ -141,6 +141,7 @@
       color: var(--text);
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
     h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
     a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
@@ -224,17 +225,18 @@
     .dw-header-top {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 13px 20px;
+      padding: 11px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .dw-brand {
       display: flex;
       align-items: center;
       gap: 11px;
       color: var(--text) !important;
+      flex-shrink: 0;
     }
     .dw-brand-mark {
       display: inline-flex;
@@ -249,6 +251,7 @@
       font-weight: 800;
       font-size: 20px;
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
     }
     .dw-brand-text {
       display: flex;
@@ -274,6 +277,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
     .dw-search-form {
       display: flex;
@@ -283,6 +287,7 @@
       border-radius: 999px;
       padding: 5px 12px 5px 14px;
       transition: border-color 0.15s, box-shadow 0.15s;
+      min-width: 0;
     }
     .dw-search-form:focus-within {
       border-color: var(--accent);
@@ -295,6 +300,7 @@
       font-size: 13.5px;
       outline: none;
       width: 175px;
+      min-width: 0;
     }
     .dw-search-form button {
       border: none;
@@ -302,7 +308,10 @@
       color: var(--text-muted);
       cursor: pointer;
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 2px;
+      flex-shrink: 0;
     }
     .dw-theme-btn {
       display: inline-flex;
@@ -315,7 +324,17 @@
       background: var(--surface-alt);
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .dw-theme-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    [data-theme="dark"] .dw-theme-btn {
+      color: #fbbf24;
+      border-color: #334155;
     }
     .dw-theme-btn:hover {
       border-color: var(--accent);
@@ -323,7 +342,10 @@
     }
 
     /* Category Nav Bar */
-    .dw-nav-wrap { border-top: 1px solid var(--border); }
+    .dw-nav-wrap {
+      border-top: 1px solid var(--border);
+      position: relative;
+    }
     .dw-nav {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -333,11 +355,12 @@
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .dw-nav::-webkit-scrollbar { display: none; }
     .dw-nav a {
       white-space: nowrap;
-      padding: 11px 14px;
+      padding: 10px 14px;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text-secondary);
@@ -368,6 +391,7 @@
       gap: 30px;
       align-items: start;
     }
+    .dw-main { min-width: 0; }
 
     /* Section Header */
     .dw-section-head {
@@ -522,6 +546,8 @@
       border-radius: 18px;
       padding: 32px 36px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
     }
     .dw-breadcrumb {
       font-size: 13px;
@@ -539,12 +565,13 @@
       line-height: 1.22;
       margin: 0 0 16px;
       color: var(--text);
+      overflow-wrap: break-word;
     }
     .dw-single-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-size: 13px;
       color: var(--text-muted);
       padding: 12px 14px;
@@ -553,11 +580,14 @@
       margin-bottom: 24px;
     }
     .dw-single-meta strong { color: var(--text); }
-    .dw-meta-sep { color: var(--border); }
+    .dw-meta-sep { color: var(--text-muted); opacity: 0.45; }
     .dw-post-content {
       font-size: 17px;
       line-height: 1.8;
       color: var(--text-secondary);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
     .dw-post-content h2 {
       font-size: 23px;
@@ -568,6 +598,14 @@
       font-size: 19px;
       margin: 24px 0 10px;
       color: var(--text);
+    }
+    .dw-post-content .dw-article { max-width: 100%; }
+    .dw-post-content table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .dw-single-labels {
       display: flex;
@@ -610,7 +648,11 @@
       cursor: pointer;
     }
     .dw-share-wa { background: #16a34a; }
-    .dw-share-x { background: #0f172a; }
+    .dw-share-x { background: #0f172a; border: 1px solid transparent; }
+    [data-theme="dark"] .dw-share-x {
+      background: #1e293b;
+      border-color: #475569;
+    }
     .dw-share-tg { background: #0284c7; }
     .dw-share-copy {
       background: var(--surface-alt);
@@ -646,16 +688,62 @@
     .dw-author-box h4 { margin: 0 0 4px; font-size: 15px; color: var(--text); }
     .dw-author-box p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
 
+    /* Empty State for Categories & Search */
+    .dw-empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .dw-empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .dw-empty-state p {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+    .dw-empty-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff !important;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
     /* Dark Mode Overrides for Inline Article Blocks */
     [data-theme="dark"] .dw-article { color: #cbd5e1 !important; }
     [data-theme="dark"] .dw-article h2,
     [data-theme="dark"] .dw-article h3 { color: #f8fafc !important; }
+    [data-theme="dark"] .dw-article figcaption { color: #94a3b8 !important; }
     [data-theme="dark"] .dw-highlights,
     [data-theme="dark"] .dw-faq,
     [data-theme="dark"] .dw-related {
       background: #1e293b !important;
       border-color: #334155 !important;
       color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .dw-highlights > div:first-child { color: #f8fafc !important; }
+    [data-theme="dark"] .dw-faq p,
+    [data-theme="dark"] .dw-faq li { color: #cbd5e1 !important; }
+    [data-theme="dark"] .dw-related > div:first-child { color: #93c5fd !important; }
+    [data-theme="dark"] .dw-related a { color: #60a5fa !important; }
+    [data-theme="dark"] .dw-editorial-note {
+      color: #94a3b8 !important;
+      border-top-color: #334155 !important;
+    }
+    [data-theme="dark"] .dw-article table th {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
     }
     [data-theme="dark"] .dw-article table td {
       background: #0f172a !important;
@@ -669,7 +757,9 @@
       flex-direction: column;
       gap: 22px;
       position: sticky;
-      top: 118px;
+      top: 108px;
+      min-width: 0;
+      z-index: 1;
     }
     .dw-widget, #PopularPosts1 {
       background: var(--surface);
@@ -824,18 +914,41 @@
       gap: 10px;
     }
 
+    @media (max-height: 860px) {
+      .dw-sidebar { position: static; }
+    }
     @media (max-width: 980px) {
-      .dw-container { grid-template-columns: 1fr; }
+      .dw-container { grid-template-columns: minmax(0, 1fr); }
       .dw-sidebar { position: static; }
       .dw-footer-inner { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
+      .dw-topbar-inner { padding: 7px 14px; }
       .dw-topbar-links { display: none; }
-      .dw-post-grid { grid-template-columns: 1fr; }
-      .dw-single { padding: 20px 18px; }
-      .dw-home-grid .dw-card:first-child .dw-card-body { padding: 18px; }
-      .dw-search-form input { width: 115px; }
+      .dw-header-top { padding: 10px 14px; gap: 8px; }
+      .dw-brand { gap: 8px; }
+      .dw-brand-mark { width: 32px; height: 32px; font-size: 17px; border-radius: 8px; }
+      .dw-brand-name { font-size: 18px; }
       .dw-brand-sub { display: none; }
+      .dw-header-actions { flex: 1; justify-content: flex-end; gap: 6px; }
+      .dw-search-form { flex: 1; max-width: 165px; padding: 4px 8px 4px 10px; }
+      .dw-search-form input { width: 100%; font-size: 13px; }
+      .dw-theme-btn { width: 34px; height: 34px; }
+      .dw-nav { padding: 0 32px 0 14px; }
+      .dw-nav-wrap::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 34px;
+        pointer-events: none;
+        background: linear-gradient(to right, transparent, var(--surface));
+      }
+      .dw-container { padding: 0 14px; margin: 18px auto 40px; gap: 22px; }
+      .dw-post-grid { grid-template-columns: minmax(0, 1fr); }
+      .dw-single { padding: 18px 16px; border-radius: 14px; }
+      .dw-home-grid .dw-card:first-child .dw-card-body { padding: 18px; }
     }
   ]]></b:skin>
 </head>
@@ -872,7 +985,7 @@
           <input aria-label='Haberlerde ara' name='q' placeholder='Gündemde ara...' type='search'/>
           <button aria-label='Ara' type='submit'>&#128269;</button>
         </form>
-        <button aria-label='Tema değiştir' class='dw-theme-btn' id='dwThemeToggle' title='Karanlık / Aydınlık Mod' type='button'>&#9790;</button>
+        <button aria-label='Tema değiştir' class='dw-theme-btn' id='dwThemeToggle' title='Karanlık / Aydınlık Mod' type='button'/>
       </div>
     </div>
     <nav aria-label='Ana Kategoriler' class='dw-nav-wrap'>
@@ -906,49 +1019,59 @@
                 <h1>
                   <b:if cond='data:view.isLabelSearch'>
                     <data:view.search.label/> Haberleri ve Analizleri
-                  <b:elseif cond='data:view.isSearch'/>
+                  <b:elseif cond='data:view.isSearch and data:view.search.query'/>
                     Arama Sonuçları: <data:view.search.query/>
+                  <b:elseif cond='data:view.isSearch'/>
+                    Arşiv ve Önceki Haberler
                   <b:else/>
                     Öne Çıkan Gündem
                   </b:if>
                 </h1>
               </div>
 
-              <div expr:class='data:view.isHomepage ? &quot;dw-post-grid dw-home-grid&quot; : &quot;dw-post-grid&quot;'>
-                <b:loop values='data:posts' var='post'>
-                  <article class='dw-card'>
-                    <a class='dw-card-thumb' expr:href='data:post.url'>
-                      <b:if cond='data:post.featuredImage'>
-                        <img expr:alt='data:post.title' expr:src='data:post.featuredImage' height='675' width='1200'/>
-                      </b:if>
-                      <b:if cond='data:post.labels.first'>
-                        <span class='dw-card-cat'><data:post.labels.first.name/></span>
-                      </b:if>
-                    </a>
-                    <div class='dw-card-body'>
-                      <h2 class='dw-card-title'>
-                        <a expr:href='data:post.url'><data:post.title/></a>
-                      </h2>
-                      <p class='dw-card-snippet'>
-                        <b:eval expr='snippet(data:post.body, {length: 175, links: false, linebreaks: false})'/>
-                      </p>
-                      <div class='dw-card-meta'>
-                        <span><data:post.date/></span>
-                        <a class='dw-card-cta' expr:href='data:post.url'>Haberi Oku &#8594;</a>
+              <b:if cond='data:posts.notEmpty'>
+                <div expr:class='data:view.isHomepage ? &quot;dw-post-grid dw-home-grid&quot; : &quot;dw-post-grid&quot;'>
+                  <b:loop values='data:posts' var='post'>
+                    <article class='dw-card'>
+                      <a class='dw-card-thumb' expr:href='data:post.url'>
+                        <b:if cond='data:post.featuredImage'>
+                          <img expr:alt='data:post.title' expr:src='data:post.featuredImage' height='675' width='1200'/>
+                        </b:if>
+                        <b:if cond='data:post.labels.first'>
+                          <span class='dw-card-cat'><data:post.labels.first.name/></span>
+                        </b:if>
+                      </a>
+                      <div class='dw-card-body'>
+                        <h2 class='dw-card-title'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </h2>
+                        <p class='dw-card-snippet'>
+                          <b:eval expr='snippet(data:post.body, {length: 175, links: false, linebreaks: false})'/>
+                        </p>
+                        <div class='dw-card-meta'>
+                          <span><data:post.date/></span>
+                          <a class='dw-card-cta' expr:href='data:post.url'>Haberi Oku &#8594;</a>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                </b:loop>
-              </div>
+                    </article>
+                  </b:loop>
+                </div>
 
-              <div class='dw-pager'>
-                <b:if cond='data:newerPageUrl'>
-                  <a expr:href='data:newerPageUrl'>&#8592; Yeni Yazılar</a>
-                </b:if>
-                <b:if cond='data:olderPageUrl'>
-                  <a expr:href='data:olderPageUrl'>Eski Yazılar &#8594;</a>
-                </b:if>
-              </div>
+                <div class='dw-pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a expr:href='data:newerPageUrl'>&#8592; Yeni Yazılar</a>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a expr:href='data:olderPageUrl'>Eski Yazılar &#8594;</a>
+                  </b:if>
+                </div>
+              <b:else/>
+                <div class='dw-empty-state'>
+                  <h2>Henüz İçerik Bulunmuyor</h2>
+                  <p>Bu kategori veya arama kriterine uygun yayınlanmış bir haber henüz bulunmuyor. Güncel gündem içerikleri için ana sayfaya göz atabilirsiniz.</p>
+                  <a class='dw-empty-btn' expr:href='data:blog.homepageUrl'>&#8592; Ana Sayfaya Dön</a>
+                </div>
+              </b:if>
 
             <b:else/>
               <b:loop values='data:posts' var='post'>
@@ -988,9 +1111,9 @@
                   <b:if cond='data:view.isPost'>
                     <div class='dw-share-bar'>
                       <strong style='font-size:13px;margin-right:4px;'>Paylaş:</strong>
-                      <a class='dw-share-btn dw-share-wa' expr:href='&quot;https://wa.me/?text=&quot; + data:post.title + &quot; &quot; + data:post.canonicalUrl' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
-                      <a class='dw-share-btn dw-share-x' expr:href='&quot;https://twitter.com/intent/tweet?text=&quot; + data:post.title + &quot;&amp;url=&quot; + data:post.canonicalUrl' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
-                      <a class='dw-share-btn dw-share-tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.canonicalUrl + &quot;&amp;text=&quot; + data:post.title' rel='noopener noreferrer' target='_blank'>Telegram</a>
+                      <a class='dw-share-btn dw-share-wa' expr:href='&quot;https://wa.me/?text=&quot; + data:post.title + &quot; &quot; + data:post.url' id='dwShareWa' rel='noopener noreferrer' target='_blank'>WhatsApp</a>
+                      <a class='dw-share-btn dw-share-x' expr:href='&quot;https://twitter.com/intent/tweet?text=&quot; + data:post.title + &quot;&amp;url=&quot; + data:post.url' id='dwShareX' rel='noopener noreferrer' target='_blank'>X / Twitter</a>
+                      <a class='dw-share-btn dw-share-tg' expr:href='&quot;https://t.me/share/url?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' id='dwShareTg' rel='noopener noreferrer' target='_blank'>Telegram</a>
                       <button class='dw-share-btn dw-share-copy' id='dwCopyLink' type='button'>Linki Kopyala</button>
                     </div>
 
@@ -1053,6 +1176,9 @@
           <li><a href='/search/label/Teknoloji'>Teknoloji</a></li>
           <li><a href='/search/label/Otomobil'>Otomobil</a></li>
           <li><a href='/search/label/E%C4%9Fitim'>Eğitim</a></li>
+          <li><a href='/search/label/Ya%C5%9Fam'>Yaşam</a></li>
+          <li><a href='/search/label/Spor'>Spor</a></li>
+          <li><a href='/search/label/K%C3%BClt%C3%BCr-Sanat'>Kültür-Sanat</a></li>
         </ul>
       </div>
       <div>
@@ -1086,9 +1212,11 @@
 
       var root = document.documentElement;
       var themeBtn = document.getElementById('dwThemeToggle');
+      var sunSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      var moonSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       function syncThemeIcon() {
         if (!themeBtn) return;
-        themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600' : '\u263E';
+        themeBtn.innerHTML = root.getAttribute('data-theme') === 'dark' ? sunSvg : moonSvg;
       }
       if (localStorage.getItem('dw-theme') === 'dark') {
         root.setAttribute('data-theme', 'dark');
@@ -1118,6 +1246,16 @@
           bar.style.width = pct + '%';
         }, {passive: true});
       }
+
+      var titleEl = document.querySelector('.dw-single-title');
+      var shareTitle = encodeURIComponent(titleEl ? titleEl.textContent.trim() : document.title);
+      var shareUrl = encodeURIComponent(window.location.href);
+      var waBtn = document.getElementById('dwShareWa');
+      var xBtn = document.getElementById('dwShareX');
+      var tgBtn = document.getElementById('dwShareTg');
+      if (waBtn) waBtn.href = 'https://wa.me/?text=' + shareTitle + '%20' + shareUrl;
+      if (xBtn) xBtn.href = 'https://twitter.com/intent/tweet?text=' + shareTitle + '&url=' + shareUrl;
+      if (tgBtn) tgBtn.href = 'https://t.me/share/url?url=' + shareUrl + '&text=' + shareTitle;
 
       var copyBtn = document.getElementById('dwCopyLink');
       if (copyBtn && navigator.clipboard) {
