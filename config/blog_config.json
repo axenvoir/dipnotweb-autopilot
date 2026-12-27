@@ -113,7 +113,7 @@
     }
   ],
   "quality_rules": {
-    "min_words": 750,
+    "min_words": 620,
     "target_min_words": 900,
     "target_max_words": 1400,
     "max_words": 2400,

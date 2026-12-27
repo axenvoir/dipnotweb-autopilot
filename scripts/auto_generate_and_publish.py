@@ -112,7 +112,7 @@ KRİTİK KURALLAR:
 1. Hiçbir kaynaktan tek bir cümle bile kopyalama; tüm metni kendi özgün anlatımınla sıfırdan yaz.
 2. Asla doğrulanmamış sayı, tarih veya iddia uydurma.
 3. Google AdSense politikalarına %100 uy: tıklama tuzağı (clickbait, BÜYÜK HARF, "ŞOK ŞOK", "!!!") kullanma; şiddet, kumar, telif ihlali, yanıltıcı tıbbi/yatırım tavsiyesi verme.
-4. Toplam uzunluk **950 ile 1.350 kelime** arasında olsun.
+4. Toplam uzunluk KESİNLİKLE **950 ile 1.350 kelime** arasında olsun (en az 5 adet H2 bölüm, her bölümde 3'er adet 75-100 kelimelik doyurucu paragraf ve 4 adet detaylı SSS cevabı yaz; asla 800 kelimenin altında kalma).
 5. Başlık 45–68 karakter, doğal, merak uyandıran ve SEO uyumlu olsun.
 6. Sadece geçerli bir JSON nesnesi döndür (ekstra açıklama yazma). Şema:
 
@@ -123,36 +123,41 @@ KRİTİK KURALLAR:
   "cover_image_alt": "Görseli tanımlayan 20-80 karakter Türkçe alt metni",
   "cover_image_caption": "Kısa Türkçe görsel altı açıklaması",
   "labels": ["{candidate.get('category')}", "Gündem"],
-  "intro_paragraphs": ["İlk 100 kelimede okurun sorusuna net yanıt veren 1. paragraf", "Bağlamı genişleten 2. paragraf"],
+  "intro_paragraphs": ["İlk 100 kelimede okurun sorusuna net yanıt veren güçlü 1. paragraf", "Bağlamı ve arka planı genişleten 2. paragraf"],
   "highlights": ["Kısa öne çıkan madde 1", "Madde 2", "Madde 3", "Madde 4"],
   "sections": [
     {{
       "heading": "Bilgilendirici H2 başlık 1",
-      "paragraphs": ["Detaylı özgün paragraf 1", "Detaylı özgün paragraf 2"]
+      "paragraphs": ["Detaylı özgün paragraf 1 (75-100 kelime)", "Detaylı özgün paragraf 2 (75-100 kelime)", "Detaylı özgün paragraf 3 (75-100 kelime)"]
     }},
     {{
       "heading": "Bilgilendirici H2 başlık 2",
-      "paragraphs": ["Detaylı özgün paragraf 1", "Detaylı özgün paragraf 2"],
+      "paragraphs": ["Detaylı özgün paragraf 1 (75-100 kelime)", "Detaylı özgün paragraf 2 (75-100 kelime)", "Detaylı özgün paragraf 3 (75-100 kelime)"],
       "bullets": ["Önemli madde 1", "Önemli madde 2", "Önemli madde 3"]
     }},
     {{
+      "heading": "Arka Plan ve Piyasa / Sektör Yansımaları",
+      "paragraphs": ["Detaylı özgün paragraf 1 (75-100 kelime)", "Detaylı özgün paragraf 2 (75-100 kelime)", "Detaylı özgün paragraf 3 (75-100 kelime)"]
+    }},
+    {{
       "heading": "Vatandaşı / Kullanıcıyı Nasıl Etkiliyor?",
-      "paragraphs": ["Analiz paragraf 1", "Analiz paragraf 2"]
+      "paragraphs": ["Analiz paragraf 1 (75-100 kelime)", "Analiz paragraf 2 (75-100 kelime)", "Analiz paragraf 3 (75-100 kelime)"]
     }},
     {{
       "heading": "Önümüzdeki Süreçte Neler Bekleniyor?",
-      "paragraphs": ["Beklenti paragraf 1", "Resmi kaynak hatırlatmalı kapanış paragrafı"]
+      "paragraphs": ["Beklenti paragraf 1 (75-100 kelime)", "Resmi kaynak hatırlatmalı kapanış paragrafı (75-100 kelime)"]
     }}
   ],
   "summary_table": {{
     "title": "Özet Bilgiler Tablosu",
     "headers": ["Başlık", "Detay", "Durum"],
-    "rows": [["Kalem 1", "Değer 1", "Durum 1"], ["Kalem 2", "Değer 2", "Durum 2"]]
+    "rows": [["Kalem 1", "Değer 1", "Durum 1"], ["Kalem 2", "Değer 2", "Durum 2"], ["Kalem 3", "Değer 3", "Durum 3"]]
   }},
   "faq": [
-    {{"question": "Soru 1?", "answer": "Net ve doğru yanıt 1."}},
-    {{"question": "Soru 2?", "answer": "Net ve doğru yanıt 2."}},
-    {{"question": "Soru 3?", "answer": "Net ve doğru yanıt 3."}}
+    {{"question": "Soru 1?", "answer": "Net, açıklayıcı ve kapsamlı yanıt 1 (40-60 kelime)."}},
+    {{"question": "Soru 2?", "answer": "Net, açıklayıcı ve kapsamlı yanıt 2 (40-60 kelime)."}},
+    {{"question": "Soru 3?", "answer": "Net, açıklayıcı ve kapsamlı yanıt 3 (40-60 kelime)."}},
+    {{"question": "Soru 4?", "answer": "Net, açıklayıcı ve kapsamlı yanıt 4 (40-60 kelime)."}}
   ]
 }}
 
