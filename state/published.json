@@ -2,8 +2,32 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-26T21:37:52.872315+00:00",
+  "last_updated": "2026-12-27T11:09:38.357316+00:00",
   "posts": [
+    {
+      "post_id": "4962578223024751331",
+      "title": "Trilyon dolarlık teknoloji devleri istihdam liginde kayıp",
+      "slug": "trilyon-dolarlik-teknoloji-devleri-istihdam-liginde-kayip",
+      "url": "https://dipnotweb.blogspot.com/2026/12/trilyon-dolarlk-teknoloji-devleri.html",
+      "labels": [
+        "Ekonomi",
+        "Teknoloji"
+      ],
+      "keywords": [
+        "trilyon",
+        "dolarlık",
+        "teknoloji",
+        "devleri",
+        "istihdam",
+        "liginde",
+        "kayıp"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@005c4f5/images/2026/12/trilyon-dolarlik-teknoloji-devleri-istihdam-liginde-kayip.webp",
+      "trend_query": "piyasa değeri",
+      "published_at": "2026-12-27T14:09:37+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "4308738622607624688",
       "title": "Kredi Kartı Sahiplerine Kritik Uyarı: Son Haftaya Girildi",
