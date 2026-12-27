@@ -2,8 +2,9 @@ name: DipnotWeb 4x Daily Autonomous Publisher
 
 on:
   schedule:
-    # 09:17, 13:17, 17:17, 21:17 Europe/Istanbul (off-peak minute avoids GitHub :00 cron congestion/drops)
-    - cron: "17 6,10,14,18 * * *"
+    # Hourly heartbeat during 08:17–23:17 Europe/Istanbul (05:17–20:17 UTC);
+    # combined with --min-interval-hours 3.8, guarantees 4x daily posts even if GitHub drops/delays a slot
+    - cron: "17 5-20 * * *"
   workflow_dispatch:
     inputs:
       is_draft:
@@ -53,7 +54,11 @@ jobs:
           if [ "${{ inputs.is_draft }}" = "true" ]; then
             DRAFT_FLAG="--draft"
           fi
-          python3 scripts/auto_generate_and_publish.py $DRAFT_FLAG
+          COOLDOWN_FLAG=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            COOLDOWN_FLAG="--min-interval-hours 3.8"
+          fi
+          python3 scripts/auto_generate_and_publish.py $DRAFT_FLAG $COOLDOWN_FLAG
 
       - name: Commit and push updated published state
         if: ${{ env.GEMINI_API_KEY != '' }}

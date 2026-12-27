@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -471,12 +471,40 @@ def upload_cover_to_media_repo(
         return f"https://cdn.jsdelivr.net/gh/{media_repo}@{sha}/{rel_path.as_posix()}"
 
 
+def _should_skip_by_cooldown(state: dict[str, Any], min_interval_hours: float) -> tuple[bool, str]:
+    """Skip scheduled heartbeat runs outside TR daytime (08:00-23:59) or within cooldown window."""
+    if min_interval_hours <= 0:
+        return False, ""
+    now_utc = datetime.now(timezone.utc)
+    now_tr = now_utc + timedelta(hours=3)
+    if now_tr.hour < 8:
+        return True, f"Gece sessiz saat ({now_tr.strftime('%H:%M')} TR); 08:00 sonrası yayınlanacak."
+    for post in state.get("posts", []):
+        if post.get("is_draft"):
+            continue
+        pub_str = post.get("published_at")
+        if not pub_str:
+            continue
+        try:
+            pub_dt = datetime.fromisoformat(pub_str)
+            if pub_dt.tzinfo is None:
+                pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+            elapsed_h = (now_utc - pub_dt.astimezone(timezone.utc)).total_seconds() / 3600.0
+            if elapsed_h < min_interval_hours:
+                return True, f"Son yayından bu yana {elapsed_h:.2f} saat geçti (eşik: {min_interval_hours} saat)."
+            break
+        except Exception:
+            continue
+    return False, ""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="DipnotWeb tam otonom gündem -> Gemini -> Blogger yayın motoru")
     parser.add_argument("--config", default=str(ROOT_DIR / "config" / "blog_config.json"))
     parser.add_argument("--state", default=str(ROOT_DIR / "state" / "published.json"))
     parser.add_argument("--draft", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--min-interval-hours", type=float, default=0.0)
     args = parser.parse_args()
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -487,6 +515,11 @@ def main() -> int:
     config = load_json(args.config)
     state_path = Path(args.state)
     state = load_json(state_path) if state_path.exists() else {"posts": []}
+
+    skip, reason = _should_skip_by_cooldown(state, args.min_interval_hours)
+    if skip:
+        print(json.dumps({"ok": True, "status": "skipped_cooldown", "reason": reason}, ensure_ascii=False))
+        return 0
 
     trends = collect_candidates(config, state, limit=6)
     candidates = trends.get("candidates", [])
