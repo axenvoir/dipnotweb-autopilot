@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-27T11:09:38.357316+00:00",
+  "last_updated": "2026-12-27T17:12:40.326308+00:00",
   "posts": [
+    {
+      "post_id": "8627922013903012677",
+      "title": "Coinbase yazılım açığı açıklandı: Müşteri fonları güvende mi?",
+      "slug": "coinbase-yazilim-acigi-aciklandi-musteri-fonlari-guvende-mi",
+      "url": "https://dipnotweb.blogspot.com/2026/12/coinbase-yazlm-acg-ackland-musteri.html",
+      "labels": [
+        "Ekonomi",
+        "Teknoloji"
+      ],
+      "keywords": [
+        "coinbase",
+        "yazılım",
+        "açığı",
+        "müşteri",
+        "fonları",
+        "güvende"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@5693c71/images/2026/12/coinbase-yazilim-acigi-aciklandi-musteri-fonlari-guvende-mi.webp",
+      "trend_query": "Kripto para devi Coinbase'de yazılım açığı: Müşteri fonları etkilendi mi?",
+      "published_at": "2026-12-27T20:12:40+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "4962578223024751331",
       "title": "Trilyon dolarlık teknoloji devleri istihdam liginde kayıp",
