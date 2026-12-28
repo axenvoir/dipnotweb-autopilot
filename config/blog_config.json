@@ -121,10 +121,22 @@
     "max_title_len": 75,
     "min_h2_count": 3,
     "min_faq_count": 3,
-    "max_ngram_overlap": 0.15,
+    "max_ngram_overlap": 0.09,
     "dedup_similarity_threshold": 0.52,
     "min_image_width": 1200,
     "min_image_height": 675,
     "max_image_kb": 140
+  },
+  "legal_safety_rules": {
+    "presumption_of_innocence": true,
+    "require_source_attribution_for_claims": true,
+    "forbid_defamation_and_unverified_guilt": true,
+    "forbid_verbatim_copying": true,
+    "cover_image_provider_order": [
+      "unsplash",
+      "pixabay",
+      "wikimedia",
+      "geometric_fallback"
+    ]
   }
 }
