@@ -175,7 +175,7 @@ def validate_article(
         errors.append(f"AdSense politikasına aykırı terimler tespit edildi: {', '.join(hits)}")
 
     # 8. Originality (5-gram overlap) against source snippets
-    max_overlap = float(rules.get("max_ngram_overlap", 0.15))
+    max_overlap = float(rules.get("max_ngram_overlap", 0.09))
     highest_src_overlap = 0.0
     for snippet in (source_snippets or []):
         if count_words(snippet) >= 12:
@@ -186,6 +186,15 @@ def validate_article(
         errors.append(
             f"Kaynak metinle yüksek 5-gram benzerliği ({highest_src_overlap:.2%} > {max_overlap:.0%}). "
             "İçerik sıfırdan özgün cümlelerle yeniden yazılmalı."
+        )
+
+    # 8b. Presumption of innocence / source attribution warning for legal-sensitive topics
+    lower_body = f"{clean_title}\n{plain_text}".lower()
+    legal_risk_terms = ("soruşturma", "gözaltı", "tutuklama", "dava", "suçlama", "dolandırıcılık", "iddia")
+    attribution_terms = ("göre", "iddia edildi", "ileri sürüldü", "açıklaması", "duyurdu", "bildirildi", "ifade etti", "kaynak", "yargı", "mahkeme")
+    if any(t in lower_body for t in legal_risk_terms) and not any(a in lower_body for a in attribution_terms):
+        warnings.append(
+            "Hukuki/iddia içerikli ifadeler tespit edildi; masumiyet karinesi gereği kaynak atfı ve ihtiyatlı dil eklenmesi önerilir."
         )
 
     # 9. Duplicate check against published state
