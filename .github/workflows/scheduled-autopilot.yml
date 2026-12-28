@@ -4,7 +4,7 @@ on:
   schedule:
     # Hourly heartbeat during 08:17–23:17 Europe/Istanbul (05:17–20:17 UTC);
     # combined with --min-interval-hours 3.8, guarantees 4x daily posts even if GitHub drops/delays a slot
-    - cron: "17 5-20 * * *"
+    - cron: "17,47 5-20 * * *"
   workflow_dispatch:
     inputs:
       is_draft:
