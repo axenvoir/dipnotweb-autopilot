@@ -108,13 +108,14 @@ Aşağıdaki güncel Türkiye gündem konusunu güvenilir resmi verilere dayanar
 - Güncel Haber ve Kaynak Başlıkları:
 {news_lines}
 
-KRİTİK KURALLAR:
-1. Hiçbir kaynaktan tek bir cümle bile kopyalama; tüm metni kendi özgün anlatımınla sıfırdan yaz.
-2. Asla doğrulanmamış sayı, tarih veya iddia uydurma.
-3. Google AdSense politikalarına %100 uy: tıklama tuzağı (clickbait, BÜYÜK HARF, "ŞOK ŞOK", "!!!") kullanma; şiddet, kumar, telif ihlali, yanıltıcı tıbbi/yatırım tavsiyesi verme.
-4. Toplam uzunluk KESİNLİKLE **950 ile 1.350 kelime** arasında olsun (en az 5 adet H2 bölüm, her bölümde 3'er adet 75-100 kelimelik doyurucu paragraf ve 4 adet detaylı SSS cevabı yaz; asla 800 kelimenin altında kalma).
-5. Başlık 45–68 karakter, doğal, merak uyandıran ve SEO uyumlu olsun.
-6. Sadece geçerli bir JSON nesnesi döndür (ekstra açıklama yazma). Şema:
+KRİTİK KURALLAR (TELİF, HUKUK VE DOĞRULAMA):
+1. %100 Özgünlük ve Telif Güvenliği: Hiçbir haber kaynağından, ajans metninden veya web sayfasından tek bir cümle, ifade dizisi ya da başlık kopyalama; bilgileri yalnızca olgu düzeyinde doğrula ve tamamen sıfırdan kendi Türkçe anlatımınla yaz.
+2. Masumiyet Karinesi ve Dava/İftira Güvenliği: Kesinleşmiş mahkeme kararı olmayan hiçbir soruşturma, dava, gözaltı veya suçlamada kişi ya da kurumları kesin olarak suçlu/sorumlu ilan etme. Kesinleşmemiş iddiaları mutlaka kaynak atfıyla ve ihtiyatlı dille ver ("iddia edildi", "soruşturma kapsamında ileri sürüldü", "ilgili kurum açıklamasına göre", "henüz kesinleşmeyen bilgilere göre"). Hakaret, iftira veya özel hayat ihlali yaratabilecek ifadelerden kesinlikle kaçın.
+3. Canlı Doğrulama: Google Arama (Google Search) ile güncel resmi kaynakları kontrol ederek tarih, sayı, oran ve karar bilgilerini doğrula; doğrulanmamış sayı, tarih veya iddia uydurma.
+4. Google AdSense politikalarına %100 uy: tıklama tuzağı (clickbait, BÜYÜK HARF, "ŞOK ŞOK", "!!!") kullanma; şiddet, kumar, telif ihlali, yanıltıcı tıbbi/yatırım tavsiyesi verme.
+5. Toplam uzunluk KESİNLİKLE **950 ile 1.350 kelime** arasında olsun (en az 5 adet H2 bölüm, her bölümde 3'er adet 75-100 kelimelik doyurucu paragraf ve 4 adet detaylı SSS cevabı yaz; asla 800 kelimenin altında kalma).
+6. Başlık 45–68 karakter, doğal, merak uyandıran ve SEO uyumlu olsun.
+7. Sadece geçerli bir JSON nesnesi döndür (ekstra açıklama yazma). Şema:
 
 {{
   "title": "45-68 karakter doğal SEO başlığı",
@@ -164,27 +165,52 @@ KRİTİK KURALLAR:
 Geçerli ana kategoriler: {valid_cats}.
 """
 
-    payload = {
+    base_payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.65,
+            "temperature": 0.6,
             "maxOutputTokens": 8192,
         },
+    }
+    grounded_payload = {
+        **base_payload,
+        "tools": [{"google_search": {}}],
     }
 
     last_err: Exception | None = None
     for model in ("gemini-3.5-flash-lite", "gemini-3.8-flash"):
-        try:
-            resp = _gemini_post(model, api_key, payload, timeout=120)
-            parts = resp.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            full_text = "\n".join(p.get("text", "") for p in parts if "text" in p)
-            article = _extract_json_object(full_text)
-            article["trend_query"] = query
-            article["source_snippets"] = all_context
-            return article
-        except Exception as exc:
-            last_err = exc
-            continue
+        for use_grounding, req_payload in ((True, grounded_payload), (False, base_payload)):
+            try:
+                resp = _gemini_post(model, api_key, req_payload, timeout=120)
+                cand = resp.get("candidates", [{}])[0]
+                parts = cand.get("content", {}).get("parts", [])
+                full_text = "\n".join(p.get("text", "") for p in parts if "text" in p)
+                article = _extract_json_object(full_text)
+                article["trend_query"] = query
+                article["source_snippets"] = all_context
+
+                grounding_meta = cand.get("groundingMetadata") or {}
+                chunks = grounding_meta.get("groundingChunks") or []
+                grounded_sources = []
+                for ch in chunks:
+                    web = ch.get("web") or {}
+                    if web.get("uri"):
+                        grounded_sources.append({
+                            "title": (web.get("title") or "").strip(),
+                            "url": web["uri"].strip(),
+                        })
+                article["search_grounded"] = use_grounding
+                article["grounded_sources"] = grounded_sources[:8]
+                if use_grounding:
+                    print(f"Gemini Google Search Grounding aktif ({model}): {len(grounded_sources)} kaynak doğrulandı.")
+                else:
+                    print(f"UYARI: Grounding desteklenmedi/başarısız oldu, RSS bağlamlı yedek mod kullanıldı ({model}).")
+                return article
+            except Exception as exc:
+                last_err = exc
+                if use_grounding:
+                    print(f"UYARI: {model} için Google Search Grounding hatası ({exc}); yedek moda geçiliyor.")
+                continue
     raise RuntimeError(f"All Gemini models failed to generate article: {last_err}")
 
 
@@ -195,6 +221,10 @@ def _generate_fallback_editorial_image(out_png: Path, category: str) -> None:
         "Teknoloji": ((15, 23, 42), (14, 165, 233), (99, 102, 241)),
         "Otomobil": ((17, 24, 39), (220, 38, 38), (249, 115, 22)),
         "Eğitim": ((15, 23, 42), (16, 185, 129), (59, 130, 246)),
+        "Yaşam": ((15, 23, 42), (20, 184, 166), (56, 189, 248)),
+        "Spor": ((17, 24, 39), (22, 163, 74), (250, 204, 21)),
+        "Kültür-Sanat": ((30, 27, 75), (124, 58, 237), (236, 72, 153)),
+        "Gündem": ((15, 23, 42), (30, 64, 175), (56, 189, 248)),
     }
     c1, c2, c3 = palettes.get(category, ((15, 23, 42), (30, 64, 175), (56, 189, 248)))
     img = Image.new("RGB", (1200, 675), c1)
@@ -377,17 +407,8 @@ def generate_cover_image(
     out_path: Path,
     keywords: list[str] | None = None,
 ) -> Path:
-    """Generate a 16:9 original image representing the article topic via AI or curated photo APIs."""
-    clean_prompt = (
-        f"Editorial magazine photograph, cinematic lighting, realistic detail, crisp focus: {prompt}. "
-        "Strictly no text, no letters, no numbers, no words, no watermark, no logos."
-    )
-
-    # 1. Try Pollinations AI (100% original 1200x675 editorial cover, zero API key required)
-    if _generate_pollinations_ai_image(clean_prompt, out_path):
-        return out_path
-
-    # 2. Build clean topic search terms (exclude generic category names)
+    """Fetch a watermark-free 16:9 cover image: Unsplash -> Pixabay -> Wikimedia -> geometric fallback."""
+    # 1. Build clean topic search terms (exclude generic category names)
     GENERIC_TERMS = {
         "gündem", "yaşam", "ekonomi", "teknoloji", "eğitim", "spor", "otomobil", "kültür-sanat",
         "haber", "haberleri", "son dakika", "yeni", "detaylar", "açıklandı"
@@ -407,18 +428,16 @@ def generate_cover_image(
             if clean_k and tr_lower(clean_k) not in GENERIC_TERMS and len(clean_k) >= 3:
                 search_terms.append(clean_k)
 
-    # 3. Try Unsplash / Pixabay if optional API keys are configured
+    # 2. Unsplash -> Pixabay -> Wikimedia Commons (pollinations.ai skipped to avoid watermark risk)
     if _fetch_unsplash_image(search_terms, out_path):
         return out_path
     if _fetch_pixabay_image(search_terms, out_path):
         return out_path
-
-    # 4. Try authentic Wikimedia Commons editorial photo matching specific topic keywords
     if fetch_topic_image_from_commons(search_terms, out_path):
         return out_path
 
-    # 5. Fallback to category-branded geometric cover
-    print(f"Kategoriye özel editoryal grafik kapak görseli oluşturuluyor ({category}).")
+    # 3. Clean category-branded geometric fallback cover (zero watermark risk)
+    print(f"Kategoriye özel temiz geometrik kapak görseli oluşturuluyor ({category}).")
     _generate_fallback_editorial_image(out_path, category)
     return out_path
 
