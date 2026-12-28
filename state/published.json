@@ -2,8 +2,29 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-27T17:12:40.326308+00:00",
+  "last_updated": "2026-12-28T13:19:46.170970+00:00",
   "posts": [
+    {
+      "post_id": "2347739637710691624",
+      "title": "KPSS 2026/2 Yerleştirme Sonuçları Açıklandı ve Detaylar",
+      "slug": "kpss-2026-2-yerlestirme-sonuclari-aciklandi-ve-detaylar",
+      "url": "https://dipnotweb.blogspot.com/2026/12/kpss-20262-yerlestirme-sonuclar-ackland.html",
+      "labels": [
+        "Eğitim",
+        "Gündem"
+      ],
+      "keywords": [
+        "kpss",
+        "2026",
+        "yerleştirme",
+        "sonuçları"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@821d7ea/images/2026/12/kpss-2026-2-yerlestirme-sonuclari-aciklandi-ve-detaylar.webp",
+      "trend_query": "ösym",
+      "published_at": "2026-12-28T16:19:45+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "8627922013903012677",
       "title": "Coinbase yazılım açığı açıklandı: Müşteri fonları güvende mi?",
