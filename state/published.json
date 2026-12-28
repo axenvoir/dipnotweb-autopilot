@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-28T13:19:46.170970+00:00",
+  "last_updated": "2026-12-28T14:03:09.678789+00:00",
   "posts": [
+    {
+      "post_id": "814452869576636401",
+      "title": "Milyarderlerin Yatırım Rotası Değişiyor: Küresel Trendler",
+      "slug": "milyarderlerin-yatirim-rotasi-degisiyor-kuresel-trendler",
+      "url": "https://dipnotweb.blogspot.com/2026/12/milyarderlerin-yatrm-rotas-degisiyor.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "milyarderlerin",
+        "yatırım",
+        "rotası",
+        "değişiyor",
+        "küresel",
+        "trendler"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@bb209c8/images/2026/12/milyarderlerin-yatirim-rotasi-degisiyor-kuresel-trendler.webp",
+      "trend_query": "UBS araştırması açıkladı: Milyarderlerin yatırım rotası değişiyor",
+      "published_at": "2026-12-28T17:03:09+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "2347739637710691624",
       "title": "KPSS 2026/2 Yerleştirme Sonuçları Açıklandı ve Detaylar",
