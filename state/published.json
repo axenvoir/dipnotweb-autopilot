@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-29T19:44:27.503091+00:00",
+  "last_updated": "2026-12-30T06:01:30.092466+00:00",
   "posts": [
+    {
+      "post_id": "1486265535170667535",
+      "title": "İzmir Büyükşehir Belediyesi 2026 Yatırım ve Projeleri",
+      "slug": "izmir-buyuksehir-belediyesi-2026-yatirim-ve-projeleri",
+      "url": "https://dipnotweb.blogspot.com/2026/12/izmir-buyuksehir-belediyesi-2026-yatrm.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "izmir",
+        "büyükşehir",
+        "belediyesi",
+        "2026",
+        "yatırım",
+        "projeleri"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@a82951a/images/2026/12/izmir-buyuksehir-belediyesi-2026-yatirim-ve-projeleri.webp",
+      "trend_query": "izmir büyükşehir belediyesi",
+      "published_at": "2026-12-30T09:01:29+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "58321176160594730",
       "title": "29 Aralık Süper Loto Sonuçları ve Kazanan Numaralar",
