@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-30T06:01:30.092466+00:00",
+  "last_updated": "2026-12-30T10:06:10.368664+00:00",
   "posts": [
+    {
+      "post_id": "6028155497254955869",
+      "title": "Türkiye'nin Havacılık Vizyonu ve Uçak Teknolojileri",
+      "slug": "turkiye-nin-havacilik-vizyonu-ve-ucak-teknolojileri",
+      "url": "https://dipnotweb.blogspot.com/2026/12/turkiyenin-havaclk-vizyonu-ve-ucak.html",
+      "labels": [
+        "Gündem",
+        "Gündem"
+      ],
+      "keywords": [
+        "türkiye",
+        "nin",
+        "havacılık",
+        "vizyonu",
+        "uçak",
+        "teknolojileri"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@a7ba506/images/2026/12/turkiye-nin-havacilik-vizyonu-ve-ucak-teknolojileri.webp",
+      "trend_query": "uçak",
+      "published_at": "2026-12-30T13:06:10+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "1486265535170667535",
       "title": "İzmir Büyükşehir Belediyesi 2026 Yatırım ve Projeleri",
