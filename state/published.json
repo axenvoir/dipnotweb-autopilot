@@ -2,8 +2,32 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-30T10:06:10.368664+00:00",
+  "last_updated": "2026-12-30T14:02:17.983323+00:00",
   "posts": [
+    {
+      "post_id": "1335346490191480487",
+      "title": "2027 Altın Fiyatları Tahminleri ve Dev Bankaların Raporları",
+      "slug": "2027-altin-fiyatlari-tahminleri-ve-dev-bankalarin-raporlari",
+      "url": "https://dipnotweb.blogspot.com/2026/12/2027-altn-fiyatlar-tahminleri-ve-dev.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "2027",
+        "altın",
+        "fiyatları",
+        "tahminleri",
+        "dev",
+        "bankaların",
+        "raporları"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@647ab48/images/2026/12/2027-altin-fiyatlari-tahminleri-ve-dev-bankalarin-raporlari.webp",
+      "trend_query": "2027'de altın ne kadar olacak? Dünyanın dev bankaları tahminlerini açıkladı",
+      "published_at": "2026-12-30T17:02:17+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "6028155497254955869",
       "title": "Türkiye'nin Havacılık Vizyonu ve Uçak Teknolojileri",
