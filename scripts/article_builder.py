@@ -74,7 +74,7 @@ def build_article_html(
     parts.append(
         "<figure class='dw-cover' style='margin:0 0 24px 0;'>"
         f"<img src='{_esc(cover_url)}' alt='{_esc(cover_alt)}' width='1200' height='675' "
-        "fetchpriority='high' decoding='async' "
+        "fetchpriority='high' loading='eager' decoding='async' "
         "style='width:100%;height:auto;border-radius:12px;display:block;object-fit:cover;'/>"
     )
     if cover_caption:
