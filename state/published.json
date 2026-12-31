@@ -2,8 +2,32 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-31T10:09:54.885379+00:00",
+  "last_updated": "2026-12-31T14:01:22.963480+00:00",
   "posts": [
+    {
+      "post_id": "6904599920224068819",
+      "title": "Şifreleme Sistemleri Tehlikede: ABD'den Kritik Uyarı",
+      "slug": "sifreleme-sistemleri-tehlikede-abd-den-kritik-uyari",
+      "url": "https://dipnotweb.blogspot.com/2026/12/sifreleme-sistemleri-tehlikede-abdden.html",
+      "labels": [
+        "Gündem",
+        "Teknoloji"
+      ],
+      "keywords": [
+        "şifreleme",
+        "sistemleri",
+        "tehlikede",
+        "abd",
+        "den",
+        "kritik",
+        "uyarı"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@59a2ed6/images/2026/12/sifreleme-sistemleri-tehlikede-abd-den-kritik-uyari.webp",
+      "trend_query": "şifreleme",
+      "published_at": "2026-12-31T17:01:22+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "2772286465031741",
       "title": "Alacabel Tüneli Açıldı: Konya-Antalya Arası Hızlandı",
