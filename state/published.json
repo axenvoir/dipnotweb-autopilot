@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-30T18:01:29.661598+00:00",
+  "last_updated": "2026-12-31T06:06:30.947177+00:00",
   "posts": [
+    {
+      "post_id": "2123606869005441267",
+      "title": "Manisa Akhisar'da Deprem: Son Bilgiler ve AFAD Verileri",
+      "slug": "manisa-akhisar-da-deprem-son-bilgiler-ve-afad-verileri",
+      "url": "https://dipnotweb.blogspot.com/2026/12/manisa-akhisarda-deprem-son-bilgiler-ve.html",
+      "labels": [
+        "Gündem",
+        "Yaşam"
+      ],
+      "keywords": [
+        "manisa",
+        "akhisar",
+        "deprem",
+        "bilgiler",
+        "afad",
+        "verileri"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@05f59e9/images/2026/12/manisa-akhisar-da-deprem-son-bilgiler-ve-afad-verileri.webp",
+      "trend_query": "akhisar deprem",
+      "published_at": "2026-12-31T09:06:30+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "1766179317687704856",
       "title": "A101 31 Aralık 2026 Aktüel ve Volta EV2 Otomobil Fırsatları",
