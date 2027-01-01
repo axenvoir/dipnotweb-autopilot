@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2026-12-31T18:01:18.440728+00:00",
+  "last_updated": "2027-01-01T06:01:19.226677+00:00",
   "posts": [
+    {
+      "post_id": "4363007880061154890",
+      "title": "Engelli araç alımında yeni düzenleme Resmi Gazete'de",
+      "slug": "engelli-arac-aliminda-yeni-duzenleme-resmi-gazete-de",
+      "url": "https://dipnotweb.blogspot.com/2027/01/engelli-arac-almnda-yeni-duzenleme.html",
+      "labels": [
+        "Gündem",
+        "Otomobil"
+      ],
+      "keywords": [
+        "engelli",
+        "araç",
+        "alımında",
+        "düzenleme",
+        "resmi",
+        "gazete"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@cb2dfec/images/2027/01/engelli-arac-aliminda-yeni-duzenleme-resmi-gazete-de.webp",
+      "trend_query": "engelli araç yeni düzenleme resmi gazete",
+      "published_at": "2027-01-01T09:01:18+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "6803492649888064379",
       "title": "2027 MTV Tutarları Belli Oldu: Yeni Vergi Hesapları ve Oranlar",
