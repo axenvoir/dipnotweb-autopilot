@@ -2,8 +2,33 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2027-01-01T06:01:19.226677+00:00",
+  "last_updated": "2027-01-01T10:01:13.208798+00:00",
   "posts": [
+    {
+      "post_id": "7515730541560244564",
+      "title": "Cuma namazı kılınmadan öğle namazı kılınır mı? Diyanet açıklaması",
+      "slug": "cuma-namazi-kilinmadan-ogle-namazi-kilinir-mi-diyanet-aciklamasi",
+      "url": "https://dipnotweb.blogspot.com/2027/01/cuma-namaz-klnmadan-ogle-namaz-klnr-m.html",
+      "labels": [
+        "Gündem",
+        "Gündem"
+      ],
+      "keywords": [
+        "cuma",
+        "namazı",
+        "kılınmadan",
+        "öğle",
+        "namazı",
+        "kılınır",
+        "diyanet",
+        "açıklaması"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@655c899/images/2027/01/cuma-namazi-kilinmadan-ogle-namazi-kilinir-mi-diyanet-aciklamasi.webp",
+      "trend_query": "öğle namazı",
+      "published_at": "2027-01-01T13:01:12+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "4363007880061154890",
       "title": "Engelli araç alımında yeni düzenleme Resmi Gazete'de",
