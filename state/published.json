@@ -2,8 +2,32 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2027-01-01T10:01:13.208798+00:00",
+  "last_updated": "2027-01-01T14:01:19.998799+00:00",
   "posts": [
+    {
+      "post_id": "8794807859386838314",
+      "title": "Otomotivde Güvenlik Alarmı: Dev Markalardan Geri Çağırma",
+      "slug": "otomotivde-guvenlik-alarmi-dev-markalardan-geri-cagirma",
+      "url": "https://dipnotweb.blogspot.com/2027/01/otomotivde-guvenlik-alarm-dev.html",
+      "labels": [
+        "Gündem",
+        "Otomobil"
+      ],
+      "keywords": [
+        "otomotivde",
+        "güvenlik",
+        "alarmı",
+        "dev",
+        "markalardan",
+        "geri",
+        "çağırma"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@8f6df71/images/2027/01/otomotivde-guvenlik-alarmi-dev-markalardan-geri-cagirma.webp",
+      "trend_query": "Otomotiv devlerinde güvenlik alarmı: BMW, Toyota ve Mercedes'ten yüz binlerce araçlık geri çağırma",
+      "published_at": "2027-01-01T17:01:19+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "7515730541560244564",
       "title": "Cuma namazı kılınmadan öğle namazı kılınır mı? Diyanet açıklaması",
