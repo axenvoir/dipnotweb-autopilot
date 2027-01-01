@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2027-01-01T14:01:19.998799+00:00",
+  "last_updated": "2027-01-01T18:01:31.623430+00:00",
   "posts": [
+    {
+      "post_id": "6538819151571422117",
+      "title": "Bugün başladı: Kredi kartlarında ve bankalarda yeni dönem",
+      "slug": "bugun-basladi-kredi-kartlarinda-ve-bankalarda-yeni-donem",
+      "url": "https://dipnotweb.blogspot.com/2027/01/bugun-baslad-kredi-kartlarnda-ve.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "bugün",
+        "başladı",
+        "kredi",
+        "kartlarında",
+        "bankalarda",
+        "dönem"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@60e77d9/images/2027/01/bugun-basladi-kredi-kartlarinda-ve-bankalarda-yeni-donem.webp",
+      "trend_query": "Bugün başladı: Kredi kartlarında ve bankalarda yeni dönem",
+      "published_at": "2027-01-01T21:01:31+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "8794807859386838314",
       "title": "Otomotivde Güvenlik Alarmı: Dev Markalardan Geri Çağırma",
