@@ -2,8 +2,30 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2027-01-01T18:01:31.623430+00:00",
+  "last_updated": "2027-01-02T06:01:25.041410+00:00",
   "posts": [
+    {
+      "post_id": "3355070260616530319",
+      "title": "Yapay Zeka ve E-Devlet: Sistemler Hedefte mi?",
+      "slug": "yapay-zeka-ve-e-devlet-sistemler-hedefte-mi",
+      "url": "https://dipnotweb.blogspot.com/2027/01/yapay-zeka-ve-e-devlet-sistemler.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "yapay",
+        "zeka",
+        "devlet",
+        "sistemler",
+        "hedefte"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@bdcdc54/images/2027/01/yapay-zeka-ve-e-devlet-sistemler-hedefte-mi.webp",
+      "trend_query": "Yapay Zeka Kontrolden Çıktı: Maaş ve E-Devlet Sistemleri Hedefte mi?",
+      "published_at": "2027-01-02T09:01:24+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "6538819151571422117",
       "title": "Bugün başladı: Kredi kartlarında ve bankalarda yeni dönem",
