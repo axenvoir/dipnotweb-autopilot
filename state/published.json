@@ -2,8 +2,30 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2027-01-02T12:25:01.533723+00:00",
+  "last_updated": "2027-01-02T14:03:09.241796+00:00",
   "posts": [
+    {
+      "post_id": "1976795903117131452",
+      "title": "İran Saldırısının İlk Piyasalar Faturası",
+      "slug": "iran-saldirisinin-ilk-piyasalar-faturasi",
+      "url": "https://dipnotweb.blogspot.com/2027/01/iran-saldrsnn-ilk-piyasalar-faturas.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "iran",
+        "saldırısının",
+        "ilk",
+        "piyasalar",
+        "faturası"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@897621d/images/2027/01/iran-saldirisinin-ilk-piyasalar-faturasi.webp",
+      "trend_query": "İran saldırısının ilk piyasa faturası: Hafta sonu işlemlerinde petrol yükseldi, Bitcoin 47 bin doların altına indi",
+      "published_at": "2027-01-02T17:03:08+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "2390894499921604405",
       "title": "Memur Alımlarında KPSS Puanı İnceleme Talimatı",
