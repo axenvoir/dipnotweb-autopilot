@@ -2,8 +2,31 @@
   "schema_version": 1,
   "blog_id": "7174697905746528602",
   "blog_url": "https://dipnotweb.blogspot.com",
-  "last_updated": "2027-01-02T06:01:25.041410+00:00",
+  "last_updated": "2027-01-02T12:25:01.533723+00:00",
   "posts": [
+    {
+      "post_id": "2390894499921604405",
+      "title": "Memur Alımlarında KPSS Puanı İnceleme Talimatı",
+      "slug": "memur-alimlarinda-kpss-puani-inceleme-talimati",
+      "url": "https://dipnotweb.blogspot.com/2027/01/memur-almlarnda-kpss-puan-inceleme.html",
+      "labels": [
+        "Ekonomi",
+        "Gündem"
+      ],
+      "keywords": [
+        "memur",
+        "alımlarında",
+        "kpss",
+        "puanı",
+        "inceleme",
+        "talimatı"
+      ],
+      "cover_image_url": "https://cdn.jsdelivr.net/gh/axenvoir/dipnotweb-media@02ce841/images/2027/01/memur-alimlarinda-kpss-puani-inceleme-talimati.webp",
+      "trend_query": "mustafa çiftçi",
+      "published_at": "2027-01-02T15:25:00+03:00",
+      "is_draft": false,
+      "quality_score": 100
+    },
     {
       "post_id": "3355070260616530319",
       "title": "Yapay Zeka ve E-Devlet: Sistemler Hedefte mi?",
